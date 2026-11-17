@@ -4,7 +4,7 @@ window.portfolio = {
   "github": "https://github.com/Pinut1",
   "heroDescription": "Unity와 C#으로 전투·보드·네트워크를 구현합니다.\n팀 프로젝트에서 게임 진행 중 생기는 예외 상황을 고치고 변경 내용을 코드와 실행 화면으로 설명합니다.",
   "aboutLead": "플레이 흐름을 구현하고\n어긋난 상태의 원인을 찾습니다.",
-  "aboutText": "협동 오토배틀러 포케체스에서 코어·Photon 네트워크·전투·보드를 담당했습니다. 동방 탄막 로그라이크는 혼자 기획하고 만들었습니다. BSP 맵 생성부터 보스 탄막, 대화, 세이브까지 직접 구현했습니다. 산업 안전교육 VR(LSMnM) 개발에는 실무로 참여해 훈련 진행·UI 연동·시나리오 검증을 맡았습니다.",
+  "aboutText": "협동 오토배틀러 포케체스에서 코어·Photon 네트워크·전투·보드를 담당했습니다. 동방 탄막 로그라이크는 혼자 기획하고 만들었습니다. BSP 맵 생성부터 보스 탄막, 대화, 세이브까지 직접 구현했습니다. 둥그리소프트에서는 산업 안전교육 VR(LSMnM) 개발에 참여해 훈련 진행·UI 연동·시나리오 검증을 맡았습니다.",
   "email": "iosac1111@naver.com",
   "projects": [
     {
@@ -93,7 +93,7 @@ window.portfolio = {
         }
       ],
       "platform": "PC",
-      "collaboration": "팀 프로젝트",
+      "collaboration": "팀 프로젝트 · 6명 (아트 2 · 기획 2 · 프로그래밍 2)",
       "evidenceNote": "담당 분야는 팀의 역할 분담 문서, 작업 내용은 공개 커밋이 근거입니다. 일부 커밋은 Claude AI와 함께 작성해 공동 작성자로 표기되어 있습니다.",
       "summary": "전투·보드·네트워크를 연결한 대표 팀 프로젝트.",
       "outcome": "전투 좌표를 통합해 근접 유닛이 진영 경계를 넘어 이동할 수 있게 했습니다.",
@@ -238,7 +238,8 @@ window.portfolio = {
           "sourceUrl": "https://github.com/Pinut1/PokeChess/blob/dd10c19740104c52da2e0cda6268597c71d84479/Assets/_Project/Scripts/Managers/ShopManager.cs#L441-L451",
           "url": "https://github.com/Pinut1/PokeChess/commit/dd10c19740104c52da2e0cda6268597c71d84479"
         }
-      ]
+      ],
+      "period": "2026.06 ~ 2026.08"
     },
     {
       "id": "bullet-rhapsody",
@@ -395,7 +396,8 @@ window.portfolio = {
           "sourceUrl": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/blob/662b3429a92cfd9f5f3c86d3c1253b314dd7bcc8/Assets/Scripts/MapGeneration/StageManager.cs#L107-L121",
           "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/662b3429a92cfd9f5f3c86d3c1253b314dd7bcc8"
         }
-      ]
+      ],
+      "period": "2026.02 ~ 2026.09"
     },
     {
       "id": "lsmnm-vr",
@@ -411,8 +413,8 @@ window.portfolio = {
         "PC VR"
       ],
       "art": "xr",
-      "status": "개발 실무 참여",
-      "description": "산업 안전교육용 VR 콘텐츠 개발에 실무로 참여했습니다. 훈련 진행 로직과 UI 연동, 시나리오 기반 기능 보완과 실행 검증을 맡았습니다.",
+      "status": "둥그리소프트 재직 · 개발 실무",
+      "description": "둥그리소프트에 재직하며 산업 안전교육용 VR 콘텐츠 LSMnM 개발에 참여했습니다. 훈련 진행 로직과 UI 연동, 시나리오 기반 기능 보완과 실행 검증을 맡았습니다.",
       "features": [
         "훈련 단계와 상호작용 흐름 보완",
         "평가 결과·재학습 UI 연동",
@@ -420,7 +422,7 @@ window.portfolio = {
       ],
       "roleSummary": "개발 실무 참여 · 기능 보완 · UI 연동 · 검증",
       "sourceVisibility": "private",
-      "evidenceNote": "고객사 프로젝트라 소스 대신 맡은 업무와 일부 화면을 소개합니다.",
+      "evidenceNote": "회사 프로젝트라 소스 대신 맡은 업무와 일부 화면을 소개합니다.",
       "contributions": [
         {
           "title": "훈련 진행과 UI 연동",
@@ -447,7 +449,7 @@ window.portfolio = {
       ],
       "url": "",
       "platform": "PC VR",
-      "collaboration": "개발 실무 참여",
+      "collaboration": "둥그리소프트 재직 · 개발 실무 참여",
       "summary": "기능 보완·UI 연동·시나리오 검증을 경험했습니다.",
       "outcome": "훈련 결과 표시와 재학습 동작을 연결하고 시나리오 진행을 확인했습니다.",
       "implementationOverview": {
@@ -468,7 +470,8 @@ window.portfolio = {
           }
         ],
         "boundary": "화면은 시설·공정 정보가 드러나지 않는 부분만 잘라 실었습니다."
-      }
+      },
+      "period": "2026.08부터 약 3개월"
     }
   ]
 };
