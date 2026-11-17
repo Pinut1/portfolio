@@ -1,0 +1,11 @@
+.vercel/
+node_modules/
+.env
+.env.*
+*.log
+.local-review/
+
+.vercel
+.env*
+applications/
+_workspace/

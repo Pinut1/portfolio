@@ -1,0 +1,11 @@
+{
+  "name": "developer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build-pages.mjs && node scripts/validate.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
