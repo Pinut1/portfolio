@@ -17,7 +17,8 @@ window.portfolio = {
       "tags": [
         "Unity",
         "C#",
-        "Photon"
+        "Photon",
+        "Android"
       ],
       "art": "game",
       "coverTitle": "POKE / CHESS",
@@ -28,7 +29,8 @@ window.portfolio = {
       "features": [
         "라운드 상태 전환과 이벤트 기반 게임 진행",
         "유닛 배치·자동 전투·시너지와 증강 시스템",
-        "네트워크 연결 복구를 고려한 라운드 결과 처리"
+        "네트워크 연결 복구를 고려한 라운드 결과 처리",
+        "Android(IL2CPP·ARM64) 빌드 — 실기기 터치 조작과 PC와의 2인 접속 확인"
       ],
       "url": "https://github.com/Pinut1/PokeChess",
       "roleSummary": "코어 · Photon 네트워크 · 자동 전투 · 보드 시스템",
@@ -78,6 +80,14 @@ window.portfolio = {
           "caption": "자동 전투 녹화 — Unity 에디터 솔로 테스트 모드에서 QA 기능으로 유닛 7기를 배치하고 1-1 라운드를 진행했습니다."
         },
         {
+          "type": "video",
+          "src": "./assets/pokechess-android.mp4",
+          "poster": "./assets/pokechess-android.webp",
+          "label": "ANDROID DEVICE",
+          "alt": "포케체스 Android 실기기 녹화. 갤럭시 폰에서 터치로 상점 유닛을 구매하고 벤치와 보드에 배치합니다. 상대 자리에는 PC 에디터로 접속한 파트너가 보입니다.",
+          "caption": "Android 실기기 플레이 — Galaxy S26에서 터치로 구매·배치하는 화면입니다. 파트너 자리는 PC Unity 에디터로 같은 Photon 방에 접속했습니다."
+        },
+        {
           "type": "image",
           "src": "./assets/pokechess-board.webp",
           "label": "UNITY TEST PLAY",
@@ -92,7 +102,7 @@ window.portfolio = {
           "caption": "전투 뒤 증강 선택 — 같은 테스트 실행에서 전투가 끝난 직후의 화면입니다."
         }
       ],
-      "platform": "PC",
+      "platform": "PC · Android",
       "collaboration": "팀 프로젝트 · 6명 (아트 2 · 기획 2 · 프로그래밍 2)",
       "evidenceNote": "담당 분야는 팀의 역할 분담 문서, 작업 내용은 공개 커밋이 근거입니다. 일부 커밋은 Claude AI와 함께 작성해 공동 작성자로 표기되어 있습니다.",
       "summary": "전투·보드·네트워크를 연결한 대표 팀 프로젝트.",
