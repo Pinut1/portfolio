@@ -6,6 +6,7 @@
 |---|---|---|
 | 포케체스 | 협동 PvE 오토배틀러 (6인 팀). 코어·Photon 네트워크·자동 전투·보드 담당. PC·Android | [Pinut1/PokeChess](https://github.com/Pinut1/PokeChess) |
 | 동방 Bullet Rhapsody | 탄막 로그라이크 (1인 개발). BSP 맵 생성·보스 탄막·대화·세이브 | [Pinut1/TouHou_-Bullet_Rhapsody](https://github.com/Pinut1/TouHou_-Bullet_Rhapsody) |
+| 미니팀 | 허브형 미니게임 컬렉션 (5인 팀). 1942 슈팅·포켓몬 배틀 미니게임 담당 | [Pinut1/MiniTeam_](https://github.com/Pinut1/MiniTeam_) |
 | LSMnM VR 안전훈련 | 둥그리소프트 재직 중 산업 안전교육 VR 개발 참여 (비공개 소스) | — |
 
 ## 구성
