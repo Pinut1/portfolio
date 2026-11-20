@@ -410,6 +410,110 @@ window.portfolio = {
       "period": "2026.02 ~ 2026.09"
     },
     {
+      "id": "miniteam",
+      "title": "미니팀",
+      "subtitle": "MiniTeam · 허브형 미니게임 컬렉션",
+      "category": "minigame",
+      "label": "MINIGAME COLLECTION",
+      "year": "2026",
+      "tags": [
+        "Unity",
+        "C#",
+        "2D",
+        "Cutscene"
+      ],
+      "art": "game",
+      "coverTitle": "PLAY / TOGETHER",
+      "coverCaption": "ONE HUB · DIFFERENT WORLDS",
+      "visual": "mini",
+      "status": "공개 소스 · 팀 프로젝트",
+      "description": "허브 공간을 중심으로 여러 장르의 미니게임을 연결한 Unity 프로젝트입니다. 슈팅·퍼즐·대화와 추리 등 서로 다른 플레이를 씬 전환과 공통 진행 관리로 묶습니다.",
+      "features": [
+        "허브에서 미니게임으로 이어지는 씬 전환",
+        "공통 클리어·실패 인터페이스와 진행 저장",
+        "슈팅·테트리스·대화형 미니게임과 컷신"
+      ],
+      "url": "https://github.com/Pinut1/MiniTeam_",
+      "roleSummary": "1942 슈팅 미니게임 · 포켓몬 배틀 미니게임 · 컷신·대사·BGM",
+      "platform": "PC",
+      "collaboration": "팀 프로젝트 · 5명",
+      "period": "2026.04 ~ 2026.06",
+      "summary": "두 개의 미니게임을 맡아 플레이부터 컷신·결과 화면까지 연결했습니다.",
+      "outcome": "1942 슈팅의 웨이브·보스·편대 파워업과 진입·클리어 컷신, 포켓몬 배틀의 패배 화면·필드 대사·BGM 전환을 만들었습니다.",
+      "evidenceNote": "아래는 공개 커밋으로 확인할 수 있는 작업입니다. 이 프로젝트의 본인 커밋 대부분에는 Claude AI 공동 작성 표기가 있습니다.",
+      "contributions": [
+        {
+          "title": "1942 진입·클리어 컷신",
+          "detail": "미니게임 시작과 보스 처치 뒤의 컷신을 만들고, 컷신 중에는 말풍선 대사가 이어지도록 연결했습니다.",
+          "url": "https://github.com/Pinut1/MiniTeam_/commit/896e02cb705dd0cc4a37677f6c8beae83515ead8"
+        },
+        {
+          "title": "편대 파워업과 필살기",
+          "detail": "편대원마다 다른 탄막을 쏘는 파워업 아이템과, 게이지가 차면 게임 영역 중앙에서 터지는 필살기를 넣었습니다.",
+          "url": "https://github.com/Pinut1/MiniTeam_/commit/9771d15143dd17d1963d72fe5c2bca757af13662"
+        },
+        {
+          "title": "포켓몬 배틀 패배 화면과 필드 대사",
+          "detail": "패배(Die) 화면, 동굴 클리어 트리거, 필드에서 트레이너가 말을 거는 대사와 대화 중 조작 차단을 만들었습니다.",
+          "url": "https://github.com/Pinut1/MiniTeam_/commit/e2d2be238b9c80a5ad0fc8226472adc5edcbc8f3"
+        },
+        {
+          "title": "상황별 BGM 전환",
+          "detail": "포켓몬 미니게임에 오디오 매니저를 두고, 트레이너를 발견하는 순간 배틀 BGM으로 바뀌게 연결했습니다.",
+          "url": "https://github.com/Pinut1/MiniTeam_/commit/9bb53539350bb723643b3c0c38a1de4965e53587"
+        },
+        {
+          "title": "컷신 진입 시 플레이어 고정",
+          "detail": "보스 처치 후 컷신이 시작될 때 입력·물리 속도·위치를 함께 정리해 연출 중 미끄러지지 않게 했습니다.",
+          "url": "https://github.com/Pinut1/MiniTeam_/commit/590fc920b998b6b2c4b06f59c7e93396ea45a9c0"
+        }
+      ],
+      "caseStudy": {
+        "title": "플레이에서 컷신으로 넘어가는 순간 정리",
+        "problem": "게임 종료와 컷신 진입 시 플레이어 입력뿐 아니라 물리 이동 상태도 함께 정리해야 했습니다.",
+        "approach": "보스 사망 연출의 시작 시점에 플레이어 조작을 차단하고, Rigidbody2D 속도를 0으로 만든 뒤 연출 시작 위치로 이동시켰습니다.",
+        "result": "게임 종료와 컷신 시작 경로에 입력 차단·속도 초기화·위치 정리를 반영했습니다.",
+        "url": "https://github.com/Pinut1/MiniTeam_/commit/590fc920b998b6b2c4b06f59c7e93396ea45a9c0"
+      },
+      "codeSample": {
+        "file": "BossController.cs · BossDeathRoutine 발췌",
+        "code": "player.enabled = false;\nvar rb = player.GetComponent<Rigidbody2D>();\nif (rb != null) rb.linearVelocity = Vector2.zero;\nplayer.transform.position = new Vector3(3.35f, -1.75f, 0f);",
+        "explanation": "컷신 대화 전에 조작을 차단하고 기존 물리 속도까지 정리합니다. 입력 차단만으로 남는 이동을 막기 위한 변경입니다. 상위 코드에서 player의 null 여부를 검사합니다.",
+        "url": "https://github.com/Pinut1/MiniTeam_/commit/590fc920b998b6b2c4b06f59c7e93396ea45a9c0"
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "./assets/miniteam-1942-boss.webp",
+          "label": "UNITY PLAY CAPTURE",
+          "alt": "미니팀 1942 슈팅 보스전. 왼쪽에 하트와 필살기 게이지, 조종사 일러스트가 있고 오른쪽 세로 화면에서 UFO 보스와 세 캐릭터 편대가 싸웁니다.",
+          "caption": "1942 슈팅 보스전 — Unity 에디터에서 실행해 캡처했습니다. 보스전 진입과 무적은 프로젝트의 디버그 메뉴를 사용했습니다."
+        },
+        {
+          "type": "video",
+          "src": "./assets/miniteam-1942-boss.mp4",
+          "poster": "./assets/miniteam-1942-boss.webp",
+          "label": "GAMEPLAY CLIP",
+          "alt": "1942 슈팅 보스전 녹화. 편대가 좌우로 움직이며 탄을 쏘고 보스 체력과 필살기 게이지가 변합니다.",
+          "caption": "1942 보스전 녹화 — 이동과 발사는 캡처를 위해 스크립트로 자동 입력했습니다."
+        },
+        {
+          "type": "image",
+          "src": "./assets/miniteam-pokemon-dialogue.webp",
+          "label": "FIELD DIALOGUE",
+          "alt": "포켓몬 미니게임 필드. 트레이너가 다가와 대사 창에 \"아구몬! 저 녀석이야! 배틀이다!!\"가 표시됩니다.",
+          "caption": "필드 대사 — 트레이너와 마주치면 대사가 뜨고, 대화 중에는 플레이어 조작이 멈춥니다."
+        },
+        {
+          "type": "image",
+          "src": "./assets/miniteam-pokemon-battle.webp",
+          "label": "BATTLE UI",
+          "alt": "포켓몬 배틀 화면. 양쪽 HP 바와 \"신태일이(가) 아구몬을 내보냈다!\" 메시지가 보입니다.",
+          "caption": "배틀 진입 — 대사가 끝나면 배틀 화면으로 넘어갑니다."
+        }
+      ]
+    },
+    {
       "id": "lsmnm-vr",
       "title": "LSMnM · VR 안전훈련",
       "subtitle": "산업 안전교육 VR · 개발 실무 참여",

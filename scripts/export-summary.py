@@ -76,7 +76,7 @@ for project in config['projects']:
             story += [para(label,'h3'),para(case[key])]
     elif project['id']=='lsmnm-vr':
         story += [Spacer(1,14),para('공개 가능한 실행 화면','h2'),Image(str(root/'dist/assets/lsmnm-ppe-ui.png'),width=430,height=150.5),Spacer(1,7),para('보호구 선택 UI - 시설 배경을 제외한 공개용 발췌입니다.','small'),para('공개 범위','h2'),para('비공개 소스와 설비 전체 배치를 제외하고, 참여 업무와 허용된 UI 영역만 소개합니다. 웹 상세 페이지에서 추가 발췌 화면을 확인할 수 있습니다.')]
-    if project['id']=='bullet-rhapsody':
+    if project['id'] in ['miniteam','bullet-rhapsody']:
         sample=project['codeSample']
         story += [Spacer(1,9),para('구현 코드 발췌','h2'),para(sample['file'],'small'),Preformatted(sample['code'],styles['code']),link(sample['url'],'발췌한 커밋 전체 보기 / 코드 설명은 웹 상세 참조')]
     story += [Spacer(1,7),para(project.get('evidenceNote','공개 커밋으로 확인할 수 있는 구현 사례를 요약했습니다.'),'small')]
