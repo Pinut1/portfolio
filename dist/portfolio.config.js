@@ -2,9 +2,9 @@
 window.portfolio = {
   "brand": "PINUT1\nPORTFOLIO",
   "github": "https://github.com/Pinut1",
-  "heroDescription": "Unity와 C#으로 전투·보드·네트워크를 구현합니다.\n팀 프로젝트에서 게임 진행 중 생기는 예외 상황을 고치고 변경 내용을 코드와 실행 화면으로 설명합니다.",
+  "heroDescription": "Unity와 C#으로 게임과 VR 훈련 콘텐츠를 만듭니다.\n재접속 후 결과가 어긋나거나 화면과 계산 좌표가 다른 것처럼, 상태가 맞지 않는 지점을 찾아 고치고 그 과정을 코드와 실행 화면으로 설명합니다.",
   "aboutLead": "플레이 흐름을 구현하고\n어긋난 상태의 원인을 찾습니다.",
-  "aboutText": "협동 오토배틀러 포케체스에서 코어·Photon 네트워크·전투·보드를 담당했습니다. 동방 탄막 로그라이크는 혼자 기획하고 만들었습니다. BSP 맵 생성부터 보스 탄막, 대화, 세이브까지 직접 구현했습니다. 둥그리소프트에서는 산업 안전교육 VR(LSMnM) 개발에 참여해 훈련 진행·UI 연동·시나리오 검증을 맡았습니다.",
+  "aboutText": "둥그리소프트에서 산업 안전교육 VR(LSMnM) 개발에 참여해 훈련 진행·평가 UI 연동·시나리오 검증을 맡았습니다. 협동 오토배틀러 포케체스에서는 코어·Photon 네트워크·전투·보드를 담당했고, 동방 탄막 로그라이크는 혼자 기획해 BSP 맵 생성부터 보스·대화·세이브까지 완성했습니다. 같은 회사 업무로 세명컴퓨터고등학교의 AI 활용 웹·앱 서비스 개발 강의(19일·114시간)에 보조강사로 참여해, 학생들이 AI 코딩 도구로 서비스를 만들고 배포·발표까지 가는 실습을 도왔습니다.",
   "email": "iosac1111@naver.com",
   "projects": [
     {
@@ -57,13 +57,20 @@ window.portfolio = {
         }
       ],
       "caseStudy": {
-        "title": "논리 좌표와 화면 속 전장을 일치시키기",
-        "problem": "아군과 적군이 논리적으로는 같은 보드 좌표를 공유하지만 화면에서는 오프셋으로 분리되어 근접 유닛의 이동과 공격이 어색하게 보였습니다.",
-        "approach": "적군의 행 좌표를 아군 보드 너머로 이동시켜 8행의 연속된 전장을 만들고 화면에만 적용하던 적 진영 오프셋을 제거했습니다.",
-        "result": "거리 계산과 화면 표시가 같은 좌표를 사용하도록 바꿔 근접 유닛이 중앙 경계를 넘어 적 진영으로 이동하며 교전할 수 있게 했습니다.",
-        "url": "https://github.com/Pinut1/PokeChess/commit/b0abaa0fcb09b287b9942b17b71133d2424ea54b"
+        "title": "끊겼다 돌아온 플레이어의 결과와 보상 맞추기",
+        "problem": "전투 중 연결이 끊기면 결과 RPC를 놓칩니다. 다시 들어온 클라이언트는 이번 라운드를 이겼는지 몰랐고, 복구 과정에서 결과 이벤트를 다시 받으면 XP가 두 번 지급될 수 있었습니다.",
+        "approach": "마스터가 확정 결과를 Room CustomProperties에 남기고, 재입장한 클라이언트가 현재 라운드와 비교해 복구합니다. 결과 이벤트를 다시 발행하는 동안에만 플래그를 켜서 일반 보상 경로를 건너뛰게 했습니다.",
+        "result": "재접속한 플레이어가 같은 라운드 결과로 복귀하고, 놓친 XP는 한 번만 보정됩니다. 자세한 흐름과 설계 선택은 웹 상세 페이지의 네트워크 심화에 정리했습니다.",
+        "url": "https://github.com/Pinut1/PokeChess/commit/dd10c19740104c52da2e0cda6268597c71d84479"
       },
       "media": [
+        {
+          "type": "image",
+          "src": "./assets/pokechess-hero-poster.webp",
+          "label": "UNITY TEST PLAY",
+          "alt": "포케체스 자동 전투. 육각형 보드에서 아군 유닛들이 진영 경계를 넘어 적 유닛과 교전합니다.",
+          "caption": "자동 전투 — 솔로 테스트 모드에서 QA 기능으로 유닛을 배치하고 전투 영역만 잘라낸 화면입니다."
+        },
         {
           "type": "image",
           "src": "./assets/pokechess-battle.webp",
@@ -106,12 +113,12 @@ window.portfolio = {
       "collaboration": "팀 프로젝트 · 6명 (아트 2 · 기획 2 · 프로그래밍 2)",
       "evidenceNote": "담당 분야는 팀의 역할 분담 문서, 작업 내용은 공개 커밋이 근거입니다. 일부 커밋은 Claude AI와 함께 작성해 공동 작성자로 표기되어 있습니다.",
       "summary": "전투·보드·네트워크를 연결한 대표 팀 프로젝트.",
-      "outcome": "전투 좌표를 통합해 근접 유닛이 진영 경계를 넘어 이동할 수 있게 했습니다.",
+      "outcome": "재접속한 플레이어가 같은 라운드 결과와 보상으로 복귀하도록 네트워크 상태 복구를 만들었습니다.",
       "codeSample": {
-        "file": "BoardManager.cs · GetEnemyBattleCoords",
-        "code": "public HexCoords GetEnemyBattleCoords(HexCoords coords)\n{\n    HexCoords mirrored = GetMirroredCoords(coords);\n    return new HexCoords(mirrored.q, mirrored.r + _rows);\n}",
-        "explanation": "대칭 배치 후 행을 아군 보드 높이만큼 이동시킵니다. 화면 전용 오프셋을 제거하고 거리 계산과 표시가 같은 좌표를 사용하도록 바꿨습니다.",
-        "url": "https://github.com/Pinut1/PokeChess/commit/b0abaa0fcb09b287b9942b17b71133d2424ea54b"
+        "file": "ShopManager.cs · HandleTeamRoundResolved",
+        "code": "private void HandleTeamRoundResolved(TeamRoundOutcome outcome)\n{\n    if (GameManager.TryGet(out var gm) && gm.Network != null &&\n        gm.Network.IsApplyingReconnectRoundResultCatchup)\n    {\n        Debug.Log(\"[LevelXP] 재접속 결과 복구 — NetworkManager가 누락 XP를 보정했으므로 중복 지급 스킵\");\n        return;\n    }\n\n    AddXp(_roundXpReward);\n}",
+        "explanation": "재접속 복구 중 결과 이벤트가 다시 오면 일반 XP 지급을 건너뜁니다. 누락된 XP는 NetworkManager가 따로 한 번만 보정합니다.",
+        "url": "https://github.com/Pinut1/PokeChess/commit/dd10c19740104c52da2e0cda6268597c71d84479"
       },
       "networkCase": {
         "title": "재접속한 클라이언트의 라운드 결과와 보상 복구",
@@ -173,9 +180,27 @@ window.portfolio = {
             "expected": "준비 단계의 대기와 진행 중 전투의 종료 처리가 충돌하지 않는지 점검합니다."
           }
         ],
-        "verification": "상태 보존·라운드 식별·XP 보정·중복 지급 방지 처리를 코드로 확인했습니다. 2인 접속 테스트 영상은 추후 추가합니다."
+        "verification": "상태 보존·라운드 식별·XP 보정·중복 지급 방지 처리를 코드로 확인했습니다. Android 실기기와 PC 에디터의 2인 접속은 아래 이미지·자료의 영상으로 확인할 수 있습니다. 재접속 시나리오별 실행 영상은 없습니다."
       },
       "implementationCases": [
+        {
+          "id": "reconnect-xp",
+          "title": "재접속 결과 재적용 시 XP 중복 방지",
+          "purpose": "복구 과정의 결과 이벤트를 일반 라운드 종료 보상과 구분합니다.",
+          "steps": [
+            "NetworkManager는 누락된 라운드 XP를 별도로 보정합니다.",
+            "결과 이벤트를 다시 적용하는 동안 IsApplyingReconnectRoundResultCatchup을 켭니다.",
+            "ShopManager는 이 플래그가 켜져 있으면 일반 보상 경로를 반환하고, 정상 종료에서만 AddXp를 실행합니다."
+          ],
+          "reason": "상태를 복구하려고 이벤트를 다시 알리는 것과 보상을 새로 지급하는 것을 나눴습니다. 같은 이벤트를 재사용하되 복구 시의 부수 효과는 좁은 구간에서 차단합니다.",
+          "limit": "HandleTeamRoundResolved 내부 발췌입니다.",
+          "file": "Assets/_Project/Scripts/Managers/ShopManager.cs",
+          "lineStart": 441,
+          "lineEnd": 451,
+          "code": "private void HandleTeamRoundResolved(TeamRoundOutcome outcome)\n{\n    if (GameManager.TryGet(out var gm) && gm.Network != null &&\n        gm.Network.IsApplyingReconnectRoundResultCatchup)\n    {\n        Debug.Log(\"[LevelXP] 재접속 결과 복구 — NetworkManager가 누락 XP를 보정했으므로 중복 지급 스킵\");\n        return;\n    }\n\n    AddXp(_roundXpReward);\n}",
+          "sourceUrl": "https://github.com/Pinut1/PokeChess/blob/dd10c19740104c52da2e0cda6268597c71d84479/Assets/_Project/Scripts/Managers/ShopManager.cs#L441-L451",
+          "url": "https://github.com/Pinut1/PokeChess/commit/dd10c19740104c52da2e0cda6268597c71d84479"
+        },
         {
           "id": "board-coordinates",
           "title": "전투 보드 좌표 통합",
@@ -229,27 +254,93 @@ window.portfolio = {
           "code": "so.sourceStats.Add(new ItemStatModifier\n{\n    key       = stat.key.Trim(),\n    value     = stat.value,\n    isPercent = stat.isPercent,\n    hasValue  = stat.hasValue,\n});\n\nif (stat.hasValue)\n    ApplyGeneralItemStat(so, stat.key.Trim(), stat.value, stat.isPercent);",
           "sourceUrl": "https://github.com/Pinut1/PokeChess/blob/d54bc6b731185151c4065135a6325b8092d79509/Assets/_Project/Scripts/Editor/PokeChessImporter.cs#L318-L327",
           "url": "https://github.com/Pinut1/PokeChess/commit/d54bc6b731185151c4065135a6325b8092d79509"
-        },
-        {
-          "id": "reconnect-xp",
-          "title": "재접속 결과 재적용 시 XP 중복 방지",
-          "purpose": "복구 과정의 결과 이벤트를 일반 라운드 종료 보상과 구분합니다.",
-          "steps": [
-            "NetworkManager는 누락된 라운드 XP를 별도로 보정합니다.",
-            "결과 이벤트를 다시 적용하는 동안 IsApplyingReconnectRoundResultCatchup을 켭니다.",
-            "ShopManager는 이 플래그가 켜져 있으면 일반 보상 경로를 반환하고, 정상 종료에서만 AddXp를 실행합니다."
-          ],
-          "reason": "상태를 복구하려고 이벤트를 다시 알리는 것과 보상을 새로 지급하는 것을 나눴습니다. 같은 이벤트를 재사용하되 복구 시의 부수 효과는 좁은 구간에서 차단합니다.",
-          "limit": "HandleTeamRoundResolved 내부 발췌입니다.",
-          "file": "Assets/_Project/Scripts/Managers/ShopManager.cs",
-          "lineStart": 441,
-          "lineEnd": 451,
-          "code": "private void HandleTeamRoundResolved(TeamRoundOutcome outcome)\n{\n    if (GameManager.TryGet(out var gm) && gm.Network != null &&\n        gm.Network.IsApplyingReconnectRoundResultCatchup)\n    {\n        Debug.Log(\"[LevelXP] 재접속 결과 복구 — NetworkManager가 누락 XP를 보정했으므로 중복 지급 스킵\");\n        return;\n    }\n\n    AddXp(_roundXpReward);\n}",
-          "sourceUrl": "https://github.com/Pinut1/PokeChess/blob/dd10c19740104c52da2e0cda6268597c71d84479/Assets/_Project/Scripts/Managers/ShopManager.cs#L441-L451",
-          "url": "https://github.com/Pinut1/PokeChess/commit/dd10c19740104c52da2e0cda6268597c71d84479"
         }
       ],
-      "period": "2026.06 ~ 2026.08"
+      "period": "2026.06 ~ 2026.08",
+      "tldr": [
+        "6인 팀에서 코어·Photon 네트워크·자동 전투·보드를 맡은 프로그래머 2명 중 1명입니다.",
+        "가장 어려웠던 문제: 전투 중 끊긴 플레이어가 돌아왔을 때 결과와 보상이 어긋나는 것. Room 속성에 확정 결과를 남겨 같은 라운드로 복귀시키고 XP 중복 지급을 막았습니다.",
+        "Android 실기기와 PC 에디터가 같은 Photon 방에서 함께 플레이되는 것까지 확인했습니다."
+      ]
+    },
+    {
+      "id": "lsmnm-vr",
+      "title": "LSMnM · VR 안전훈련",
+      "subtitle": "산업 안전교육 VR · 개발 실무 참여",
+      "category": "xr",
+      "label": "실무 참여 / VR SAFETY TRAINING",
+      "year": "2026",
+      "tags": [
+        "Unity",
+        "C#",
+        "OpenXR",
+        "PC VR"
+      ],
+      "art": "xr",
+      "status": "둥그리소프트 재직 · 개발 실무",
+      "description": "둥그리소프트에 재직하며 산업 안전교육용 VR 콘텐츠 LSMnM 개발에 참여했습니다. 훈련 진행 로직과 UI 연동, 시나리오 기반 기능 보완과 실행 검증을 맡았습니다.",
+      "features": [
+        "훈련 단계와 상호작용 흐름 보완",
+        "평가 결과·재학습 UI 연동",
+        "수령 자료 적용과 시나리오 진행 검증"
+      ],
+      "roleSummary": "개발 실무 참여 · 기능 보완 · UI 연동 · 검증",
+      "sourceVisibility": "private",
+      "evidenceNote": "회사 프로젝트라 소스 대신 맡은 업무와 일부 화면을 소개합니다.",
+      "contributions": [
+        {
+          "title": "훈련 진행과 UI 연동",
+          "detail": "훈련 단계의 진행 흐름을 보완하고 수행 결과에 따른 평가 표시와 재학습 동작을 연결했습니다."
+        },
+        {
+          "title": "자료 반영과 실행 검증",
+          "detail": "수령한 UI·학습 자료를 적용하고 시나리오에 따른 진행과 공용 기능 변경의 영향을 확인했습니다."
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "./assets/lsmnm-accident-closeup.png",
+          "alt": "협착 사고 재현 장면의 근접 화면. 장갑 낀 손과 설비 접촉부 일부가 보입니다.",
+          "caption": "협착 사고 재현 — 실제 실행 화면에서 손과 접촉부만 잘라냈습니다."
+        },
+        {
+          "type": "image",
+          "src": "./assets/lsmnm-ppe-ui.png",
+          "alt": "시설 배경을 제외한 보호구 선택 화면 일부. 방진복과 송기마스크, 선택 버튼이 보입니다.",
+          "caption": "보호구 선택 UI — 실제 실행 화면입니다."
+        }
+      ],
+      "url": "",
+      "platform": "PC VR",
+      "collaboration": "둥그리소프트 재직 · 개발 실무 참여",
+      "summary": "기능 보완·UI 연동·시나리오 검증을 경험했습니다.",
+      "outcome": "훈련 결과 표시와 재학습 동작을 연결하고 시나리오 진행을 확인했습니다.",
+      "implementationOverview": {
+        "title": "맡은 업무 흐름",
+        "intro": "소스 코드는 공개할 수 없어서 맡은 기능을 입력과 결과 중심으로 설명합니다.",
+        "steps": [
+          {
+            "title": "훈련 진행과 안내 UI",
+            "detail": "현재 훈련 단계에서 필요한 안내와 사용자 수행 흐름이 이어지도록 진행 로직과 UI 연결을 보완했습니다."
+          },
+          {
+            "title": "평가 표시와 재학습",
+            "detail": "수행 결과를 평가 화면에 표시하고 재학습 동작으로 이어지도록 연결했습니다. 화면에 보이는 결과와 다음 동작이 일치하는지도 확인했습니다."
+          },
+          {
+            "title": "자료 적용과 시나리오 확인",
+            "detail": "수령한 UI·학습 자료를 반영하고 단계별 진행을 확인했습니다. 공용 기능을 바꿨을 때 다른 진행 경로에 영향을 주는지도 살폈습니다."
+          }
+        ],
+        "boundary": "화면은 시설·공정 정보가 드러나지 않는 부분만 잘라 실었습니다."
+      },
+      "period": "2026.08부터 약 3개월",
+      "tldr": [
+        "둥그리소프트 정규직으로 약 3개월간 산업 안전교육 VR(Unity·OpenXR·PC VR) 개발에 참여했습니다.",
+        "훈련 단계 진행, 수행 결과에 따른 평가 표시와 재학습 UI 연결을 맡았습니다.",
+        "공용 기능을 바꿨을 때 다른 훈련 시나리오가 깨지지 않는지 직접 실행해 확인했습니다."
+      ]
     },
     {
       "id": "bullet-rhapsody",
@@ -280,8 +371,8 @@ window.portfolio = {
       "contributions": [
         {
           "title": "BSP 던전 생성",
-          "detail": "맵을 BSP로 나눠 방을 배치하고 MST로 복도를 이어 매번 다른 층을 만듭니다. 시작·보스·상점·겜블·비밀방 타입과 방 깊이도 여기서 정합니다.",
-          "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/de0e1a2fb840d11f933c5cec96f9a7d5cdbb95a1"
+          "detail": "맵을 BSP로 나눠 방을 배치하고 MST로 복도를 이어 매번 다른 층을 만듭니다. 복도로 이어진 깊이를 기록해 가장 먼 방을 보스방으로 정하고, 상점·겜블·비밀방을 배정합니다.",
+          "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/c15742c6d19c2a08016f12ed288293dd1a24867e"
         },
         {
           "title": "보스 탄막 패턴",
@@ -310,11 +401,11 @@ window.portfolio = {
         }
       ],
       "caseStudy": {
-        "title": "보스 처치 이벤트의 중복 처리 방어",
-        "problem": "보스 사망 이벤트가 중복 전달될 때 스테이지 클리어 처리도 반복될 수 있는 경로가 있었습니다.",
-        "approach": "방과 스테이지의 클리어 상태를 검사하는 가드를 추가하고 보스 진입·스테이지 시작 시점의 필드 BGM 처리를 연결했습니다.",
-        "result": "이미 처리된 클리어 이벤트가 다시 실행되지 않게 막고 스테이지 흐름에 맞춰 사운드를 전환했습니다.",
-        "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/662b3429a92cfd9f5f3c86d3c1253b314dd7bcc8"
+        "title": "보스방을 '화면상 먼 방'이 아니라 '가야 할 길이 먼 방'으로",
+        "problem": "처음에는 화면 좌표로 시작방(왼쪽 아래)과 보스방(오른쪽 위)을 정했습니다. 그런데 복도는 MST로 가까운 방끼리 이어지기 때문에, 화면에서 멀어도 복도 몇 개만 지나면 보스방에 닿는 맵이 나왔습니다.",
+        "approach": "방 타입 배정을 복도 연결(MST) 뒤로 옮겼습니다. Prim 방식으로 방을 하나씩 트리에 붙일 때마다 연결한 방의 깊이(depth)를 +1로 기록하고, 깊이가 가장 작은 방을 시작방, 가장 큰 방을 보스방으로 정했습니다.",
+        "result": "맵 모양이 매번 달라도 보스방은 항상 시작방에서 복도를 가장 많이 거쳐야 닿는 방이 됩니다. 탐색을 충분히 한 뒤에 보스를 만나게 됐습니다.",
+        "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/c15742c6d19c2a08016f12ed288293dd1a24867e"
       },
       "media": [
         {
@@ -343,15 +434,33 @@ window.portfolio = {
       "platform": "PC",
       "collaboration": "1인 개발 · 동방 팬 게임",
       "summary": "혼자 기획하고 끝까지 구현한 탄막 로그라이크입니다.",
-      "outcome": "BSP 맵 생성, 보스 패턴과 스펠카드 연출, 대화, 세이브·이월 시스템을 직접 만들었습니다.",
+      "outcome": "BSP·MST 맵 생성과 깊이 기반 보스방 배치, 보스 패턴과 스펠카드 연출, 대화, 세이브·이월을 직접 만들었습니다.",
       "codeSample": {
-        "file": "StageManager.cs · OnBossCleared 발췌",
-        "code": "public void OnBossCleared()\n{\n    if (stageCleared) return;\n    stageCleared = true;\n    // 이후 스테이지 클리어 처리\n}",
-        "explanation": "클리어 처리가 시작되는 지점에서 먼저 상태를 기록합니다. 방의 isCleared 가드와 함께 같은 처리가 여러 번 실행되는 경로를 막습니다.",
-        "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/662b3429a92cfd9f5f3c86d3c1253b314dd7bcc8"
+        "file": "MapGenerator.cs · AssignRoomTypes / ConnectRoomsMST 발췌",
+        "code": "// MST로 방을 하나씩 붙이면서 시작방에서의 깊이를 기록\ninTree.Add(bestB);\nbestB.depth = bestA.depth + 1;\n\n// 복도 연결이 끝난 뒤 깊이로 시작방·보스방 결정\nvar startRoom = Rooms.OrderBy(r => r.depth).First();\nstartRoom.RoomType = RoomType.Start;\nvar bossRoom = Rooms.OrderBy(r => r.depth).Last();\nbossRoom.RoomType = RoomType.Boss;",
+        "explanation": "화면 좌표 대신 복도로 이어진 거리(트리 깊이)로 방 역할을 정합니다. 그래서 타입 배정을 MST 연결 다음으로 옮겼습니다.",
+        "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/c15742c6d19c2a08016f12ed288293dd1a24867e"
       },
-      "evidenceNote": "1인 개발 프로젝트라 전체 구현이 본인 작업입니다. 대표 기능을 커밋과 함께 골랐습니다.",
+      "evidenceNote": "1인 개발 프로젝트라 전체 구현이 본인 작업입니다. 2026년 4월 중순 이후 일부 커밋에는 Claude AI 공동 작성 표기가 있습니다. 아래 맵 생성·보스 패턴·컷신·대화 커밋은 그 이전 작업입니다.",
       "implementationCases": [
+        {
+          "id": "bsp-boss-room",
+          "title": "복도 깊이로 시작방·보스방 정하기",
+          "purpose": "MST로 방을 연결하면서 깊이를 기록하고, 가장 깊은 방을 보스방으로 정합니다.",
+          "steps": [
+            "Generate()에서 방 타입 배정(AssignRoomTypes)을 MST 복도 연결(ConnectRoomsMST) 뒤로 옮깁니다.",
+            "Prim 방식으로 트리 밖의 방 중 가장 가까운 방(bestB)을 붙일 때, 이미 트리에 있는 방(bestA)의 깊이에 1을 더해 기록합니다.",
+            "깊이가 가장 작은 방을 시작방, 가장 큰 방을 보스방으로 정하고 나머지 방을 섞어 상점·겜블·비밀방을 배정합니다."
+          ],
+          "reason": "화면에서 먼 방이 실제로 걸어서도 먼 방은 아니었습니다. 플레이어가 겪는 거리는 복도로 이어진 경로이므로, 그 경로의 깊이를 기준으로 삼았습니다.",
+          "limit": "AssignRoomTypes 함수 전체입니다(주석 처리된 이전 방식 포함). 깊이 기록 한 줄은 같은 커밋의 ConnectRoomsMST 195행입니다. 깊이 동점일 때는 OrderBy의 순서를 따릅니다.",
+          "file": "Assets/Scripts/MapGeneration/MapGenerator.cs",
+          "lineStart": 143,
+          "lineEnd": 165,
+          "code": "void AssignRoomTypes()\n{\n    // 시작방: 가장 왼쪽 아래\n    //var startRoom = Rooms.OrderBy(r => r.Center.x + r.Center.y).First();\n    //startRoom.RoomType = RoomType.Start;\n    //var startRoom = Rooms[0];\n    var startRoom = Rooms.OrderBy(r => r.depth).First();\n    startRoom.RoomType = RoomType.Start;\n    // 보스방: 가장 오른쪽 위\n    //var bossRoom = Rooms.OrderByDescending(r => r.Center.x + r.Center.y).First();\n    var bossRoom = Rooms.OrderBy(r => r.depth).Last();\n    bossRoom.RoomType = RoomType.Boss;\n\n    // 나머지 방에 특수 타입 배정\n    var remaining = Rooms.Where(r => r.RoomType == RoomType.Normal).ToList();\n    Shuffle(remaining);\n\n    int idx = 0;\n    for (int i = 0; i < shopRoomCount   && idx < remaining.Count; i++, idx++) remaining[idx].RoomType = RoomType.Shop;\n    for (int i = 0; i < gambleRoomCount  && idx < remaining.Count; i++, idx++) remaining[idx].RoomType = RoomType.Gamble;\n    for (int i = 0; i < secretRoomCount  && idx < remaining.Count; i++, idx++) remaining[idx].RoomType = RoomType.Secret;\n    // 나머지는 모두 Normal 유지\n}",
+          "sourceUrl": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/blob/c15742c6d19c2a08016f12ed288293dd1a24867e/Assets/Scripts/MapGeneration/MapGenerator.cs#L143-L165",
+          "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/c15742c6d19c2a08016f12ed288293dd1a24867e"
+        },
         {
           "id": "boss-dialogue",
           "title": "보스 등장과 대화의 순차 실행",
@@ -407,7 +516,12 @@ window.portfolio = {
           "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/662b3429a92cfd9f5f3c86d3c1253b314dd7bcc8"
         }
       ],
-      "period": "2026.02 ~ 2026.09"
+      "period": "2026.02 ~ 2026.09",
+      "tldr": [
+        "혼자 기획하고 끝까지 만든 탄막 로그라이크입니다. 맵 생성·보스·대화·세이브를 전부 직접 구현했습니다.",
+        "가장 고민한 문제: 매번 다른 맵에서 보스방이 시작방 바로 옆에 붙는 것. 복도로 연결하는 순서대로 깊이를 기록해 가장 먼 방을 보스방으로 정했습니다.",
+        "보스는 체력 구간마다 패턴이 바뀌고, 스펠카드 컷신과 타자기 대화 연출이 이어집니다."
+      ]
     },
     {
       "id": "miniteam",
@@ -511,81 +625,12 @@ window.portfolio = {
           "alt": "포켓몬 배틀 화면. 양쪽 HP 바와 \"신태일이(가) 아구몬을 내보냈다!\" 메시지가 보입니다.",
           "caption": "배틀 진입 — 대사가 끝나면 배틀 화면으로 넘어갑니다."
         }
+      ],
+      "tldr": [
+        "5인 팀에서 1942 슈팅과 포켓몬 배틀, 두 미니게임을 처음부터 끝까지 맡았습니다.",
+        "플레이 → 컷신 → 결과 화면으로 넘어가는 순간을 다듬었습니다. 보스 처치 후 컷신에 들어갈 때 입력·물리 속도·위치를 함께 정리해 캐릭터가 미끄러지지 않게 했습니다.",
+        "이 프로젝트의 본인 커밋 대부분에는 Claude AI 공동 작성 표기가 있습니다."
       ]
-    },
-    {
-      "id": "lsmnm-vr",
-      "title": "LSMnM · VR 안전훈련",
-      "subtitle": "산업 안전교육 VR · 개발 실무 참여",
-      "category": "xr",
-      "label": "실무 참여 / VR SAFETY TRAINING",
-      "year": "2026",
-      "tags": [
-        "Unity",
-        "C#",
-        "OpenXR",
-        "PC VR"
-      ],
-      "art": "xr",
-      "status": "둥그리소프트 재직 · 개발 실무",
-      "description": "둥그리소프트에 재직하며 산업 안전교육용 VR 콘텐츠 LSMnM 개발에 참여했습니다. 훈련 진행 로직과 UI 연동, 시나리오 기반 기능 보완과 실행 검증을 맡았습니다.",
-      "features": [
-        "훈련 단계와 상호작용 흐름 보완",
-        "평가 결과·재학습 UI 연동",
-        "수령 자료 적용과 시나리오 진행 검증"
-      ],
-      "roleSummary": "개발 실무 참여 · 기능 보완 · UI 연동 · 검증",
-      "sourceVisibility": "private",
-      "evidenceNote": "회사 프로젝트라 소스 대신 맡은 업무와 일부 화면을 소개합니다.",
-      "contributions": [
-        {
-          "title": "훈련 진행과 UI 연동",
-          "detail": "훈련 단계의 진행 흐름을 보완하고 수행 결과에 따른 평가 표시와 재학습 동작을 연결했습니다."
-        },
-        {
-          "title": "자료 반영과 실행 검증",
-          "detail": "수령한 UI·학습 자료를 적용하고 시나리오에 따른 진행과 공용 기능 변경의 영향을 확인했습니다."
-        }
-      ],
-      "media": [
-        {
-          "type": "image",
-          "src": "./assets/lsmnm-accident-closeup.png",
-          "alt": "협착 사고 재현 장면의 근접 화면. 장갑 낀 손과 설비 접촉부 일부가 보입니다.",
-          "caption": "협착 사고 재현 — 실제 실행 화면에서 손과 접촉부만 잘라냈습니다."
-        },
-        {
-          "type": "image",
-          "src": "./assets/lsmnm-ppe-ui.png",
-          "alt": "시설 배경을 제외한 보호구 선택 화면 일부. 방진복과 송기마스크, 선택 버튼이 보입니다.",
-          "caption": "보호구 선택 UI — 실제 실행 화면입니다."
-        }
-      ],
-      "url": "",
-      "platform": "PC VR",
-      "collaboration": "둥그리소프트 재직 · 개발 실무 참여",
-      "summary": "기능 보완·UI 연동·시나리오 검증을 경험했습니다.",
-      "outcome": "훈련 결과 표시와 재학습 동작을 연결하고 시나리오 진행을 확인했습니다.",
-      "implementationOverview": {
-        "title": "맡은 업무 흐름",
-        "intro": "소스 코드는 공개할 수 없어서 맡은 기능을 입력과 결과 중심으로 설명합니다.",
-        "steps": [
-          {
-            "title": "훈련 진행과 안내 UI",
-            "detail": "현재 훈련 단계에서 필요한 안내와 사용자 수행 흐름이 이어지도록 진행 로직과 UI 연결을 보완했습니다."
-          },
-          {
-            "title": "평가 표시와 재학습",
-            "detail": "수행 결과를 평가 화면에 표시하고 재학습 동작으로 이어지도록 연결했습니다. 화면에 보이는 결과와 다음 동작이 일치하는지도 확인했습니다."
-          },
-          {
-            "title": "자료 적용과 시나리오 확인",
-            "detail": "수령한 UI·학습 자료를 반영하고 단계별 진행을 확인했습니다. 공용 기능을 바꿨을 때 다른 진행 경로에 영향을 주는지도 살폈습니다."
-          }
-        ],
-        "boundary": "화면은 시설·공정 정보가 드러나지 않는 부분만 잘라 실었습니다."
-      },
-      "period": "2026.08부터 약 3개월"
     }
   ]
 };
