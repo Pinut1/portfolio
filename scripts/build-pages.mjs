@@ -6,47 +6,78 @@ vm.runInNewContext(await readFile('dist/portfolio.config.js', 'utf8'), context);
 const config = context.window.portfolio;
 const base = 'https://my-portfolio-delta-fawn-25.vercel.app';
 const escape = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const external = (url, label) => /^https:\/\//.test(url || '') ? `<a class="evidence-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ↗</a>` : '';
-const mediaUrl = src => '../' + src.replace(/^\.\//, '');
+const isHttps = url => /^https:\/\//.test(url || '');
+const shortSha = url => (url.match(/\/commit\/([0-9a-f]{7})/) || [])[1];
+// 커밋 링크는 해시를 그대로 보여 줘서 근거가 무엇인지 바로 알 수 있게 함
+const commitLink = (url, label = '커밋') => isHttps(url) ? `<a class="commit" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${shortSha(url) ? `${label} ${shortSha(url)}` : escape(label)}</a>` : '';
+const external = (url, label) => isHttps(url) ? `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>` : '';
+const asset = (src, prefix) => prefix + src.replace(/^\.\//, '');
+const firstImage = project => (project.media || []).find(m => m.type === 'image');
+const meta = project => [project.period, project.collaboration, project.platform].filter(Boolean).map(escape).join(' · ');
+const playHref = (project, prefix) => project.playUrl ? prefix + project.playUrl.replace(/^\.\//, '') : '';
+
+const head = ({ title, description, canonical, image, prefix }) => `<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escape(title)}</title><meta name="description" content="${escape(description)}">
+<meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:image" content="${escape(image)}"><meta property="og:url" content="${canonical}"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${canonical}"><link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${prefix}style.css"></head>`;
+
+const siteHeader = prefix => `<header class="site-header"><a class="site-name" href="${prefix}index.html">김영욱</a><nav aria-label="주 메뉴"><a href="${prefix}index.html#work">프로젝트</a><a href="${prefix}index.html#log">개발 기록</a><a href="${prefix}index.html#career">경력</a><a href="${escape(config.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></nav></header>`;
+const siteFooter = prefix => `<footer class="site-footer"><span>김영욱 (Pinut1) · Unity 클라이언트 개발</span><a href="mailto:${escape(config.email)}">${escape(config.email)}</a><a href="${escape(config.github)}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${prefix}assets/portfolio-summary.pdf" download>요약 PDF</a></footer>`;
+
 await mkdir('dist/projects', { recursive: true });
 
-for (const [index, project] of config.projects.entries()) {
-  const hasSource = /^https:\/\//.test(project.url || '');
+// ── 프로젝트 상세 페이지 ─────────────────────────────
+for (const project of config.projects) {
   const media = (project.media || []).filter(m => ['image', 'video'].includes(m.type));
-  const firstImage = media.find(m => m.type === 'image');
-  const title = `${project.title} | Pinut1 Unity 개발 포트폴리오`;
-  const sections = [...(project.tldr ? [['tldr','30초 요약']] : []), ['overview','프로젝트 개요'],['contributions','본인 담당·기여'], ...(project.caseStudy ? [['case-study','문제 해결']] : []), ...(project.codeSample ? [['implementation','코드 발췌']] : []), ...(media.length ? [['media','이미지·자료']] : [])];
-  const image = firstImage ? base + '/' + firstImage.src.replace(/^\.\//,'') : base + '/assets/portfolio-share.png';
-  const facts = [['참여 형태',project.collaboration],['참여 기간',project.period],['플랫폼',project.platform],['담당 분야',project.roleSummary]];
+  const cover = firstImage(project);
   const caseStudy = project.caseStudy;
-  const sample = project.codeSample;
-  const implementations = project.implementationCases || [];
-  const overview = project.implementationOverview;
-  if (overview) sections.splice(project.tldr ? 3 : 2, 0, ['implementation-overview', '구현 업무 흐름']);
-  const implementationHtml = implementations.length ? `<section id="implementation"><p class="detail-kicker">HOW IT WORKS / C#</p><h2>기능별 구현 코드</h2><p>공개 커밋에서 가져온 코드입니다. 제목을 누르면 동작 순서와 이렇게 만든 이유가 나옵니다.</p><nav class="implementation-index" aria-label="구현 기능 목록">${implementations.map(s=>`<a href="#implementation-${escape(s.id)}">${escape(s.title)}</a>`).join('')}</nav>${implementations.map((s,i)=>`<details class="implementation-case" id="implementation-${escape(s.id)}"${i===0?' open':''}><summary><strong>${escape(s.title)}</strong><span>${escape(s.purpose)}</span></summary><div class="implementation-content"><p class="code-file">${escape(s.file)} · L${s.lineStart}–${s.lineEnd}</p><pre class="code-block"><code>${escape(s.code)}</code></pre><div class="implementation-links">${external(s.sourceUrl,'이 코드의 원본 위치')}${external(s.url,'변경 커밋')}</div><h3>어떻게 동작하나요?</h3><ol>${s.steps.map(step=>`<li>${escape(step)}</li>`).join('')}</ol><h3>이렇게 구현한 이유</h3><p>${escape(s.reason)}</p><h3>범위와 고려할 점</h3><p class="code-note">${escape(s.limit)}</p></div></details>`).join('')}</section>` : sample ? `<section id="implementation"><p class="detail-kicker">CODE EXCERPT</p><h2>변경 코드로 보는 구현</h2><p class="code-file">${escape(sample.file)}</p><pre class="code-block"><code>${escape(sample.code)}</code></pre><p>${escape(sample.explanation)}</p>${external(sample.url,'커밋 전체 보기')}</section>` : '';
   const network = project.networkCase;
-  if (network) sections.splice(project.tldr ? 4 : 3, 0, ['network-case', '네트워크 심화']);
-  const html = `<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(title)}</title><meta name="description" content="${escape(project.summary + ' ' + project.outcome)}">
-<meta property="og:type" content="article"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(project.summary + ' 담당: ' + project.roleSummary)}"><meta property="og:image" content="${escape(image)}"><meta property="og:url" content="${base}/projects/${project.id}"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="${base}/projects/${project.id}"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../project.css"><script src="../project.js" defer></script></head>
-<body><a class="skip" href="#overview">본문으로 건너뛰기</a>
-<header class="header document-header"><a class="document-brand" href="../index.html">PINUT1 <span>/ UNITY CLIENT</span></a><nav aria-label="주 메뉴"><a href="../index.html#work">전체 프로젝트</a><a href="../assets/portfolio-summary.pdf" download>요약 PDF ↓</a></nav><button class="theme-toggle" aria-label="테마 전환">◐</button></header>
-<main class="project-document"><div class="document-intro"><p class="detail-kicker">${escape(project.label)} / ${escape(project.year)}</p><h1>${escape(project.title)}</h1><p class="document-subtitle">${escape(project.subtitle)}</p><p class="document-summary">${escape(project.summary)}</p><p class="document-status">${escape(project.status)}</p><div class="document-actions">${project.playUrl ? `<a class="play-action" href="../${escape(project.playUrl.replace(/^\.\//, ''))}">브라우저에서 바로 플레이 ▶</a>` : ''}${external(project.url,'GitHub 저장소')}<button type="button" data-copy-url>페이지 링크 복사</button><button type="button" data-print>인쇄 / PDF 저장</button></div></div>
-<div class="document-layout"><aside class="document-toc" aria-label="페이지 목차"><span>ON THIS PAGE</span><nav>${sections.map(([id,label]) => `<a href="#${id}">${label}</a>`).join('')}</nav><a class="back-link" href="../index.html#work">← 프로젝트 목록</a></aside><article class="document-body">
-${project.tldr ? `<section id="tldr" class="document-tldr"><p class="detail-kicker">30-SECOND SUMMARY</p><h2>30초 요약</h2><ol>${project.tldr.map(t=>`<li>${escape(t)}</li>`).join('')}</ol></section>` : ''}
-<section id="overview"><h2>프로젝트 개요</h2><dl class="project-facts">${facts.filter(([,v])=>v).map(([k,v])=>`<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join('')}</dl><p>${escape(project.description)}</p><p class="scope-label">프로젝트 전체 구성</p><ul>${project.features.map(f=>`<li>${escape(f)}</li>`).join('')}</ul><div class="tags">${project.tags.map(t=>`<span>${escape(t)}</span>`).join('')}</div></section>
-<section id="contributions"><p class="detail-kicker">MY CONTRIBUTION</p><h2>본인 담당 · 기여 내용</h2><p class="evidence-note">${escape(project.evidenceNote || '아래는 공개 커밋으로 확인할 수 있는 구현 사례입니다.')}</p>${project.contributions.map(c=>`<article class="contribution-entry"><h3>${escape(c.title)}</h3><p>${escape(c.detail)}</p>${external(c.url,'작업 커밋 보기')}</article>`).join('')}</section>
-${caseStudy ? `<section id="case-study"><p class="detail-kicker">PROBLEM → SOLUTION</p><h2>${escape(caseStudy.title)}</h2><dl class="case-grid">${[['문제',caseStudy.problem],['접근',caseStudy.approach],['반영한 변화',caseStudy.result]].map(([k,v])=>`<dt>${k}</dt><dd>${escape(v)}</dd>`).join('')}</dl>${external(caseStudy.url,'변경 내용 보기')}</section>` : ''}
-${network ? `<section id="network-case"><p class="detail-kicker">NETWORK DEEP DIVE</p><h2>${escape(network.title)}</h2><p>${escape(network.intro)}</p><p class="evidence-note">${escape(network.basis)}</p>${external(network.url,'근거 커밋 · 변경 코드 보기')}<h3 class="network-heading">복구 흐름</h3><ol class="network-flow">${network.steps.map(s=>`<li><h4>${escape(s.title)}</h4><p>${escape(s.detail)}</p></li>`).join('')}</ol><h3 class="network-heading">설계 선택과 고려한 점</h3>${network.decisions.map(d=>`<article class="contribution-entry"><h4>${escape(d.title)}</h4><p>${escape(d.detail)}</p></article>`).join('')}<h3 class="network-heading">결과 재적용과 보상 처리를 나누는 코드</h3><p class="code-file">${escape(network.sample.file)}</p><pre class="code-block"><code>${escape(network.sample.code)}</code></pre><p>${escape(network.sample.explanation)}</p><h3 class="network-heading">추가 실행 검증 시나리오</h3><p class="verification-note">${escape(network.verification)}</p><div class="network-checks">${network.checks.map(c=>`<article><span class="check-status">코드로 확인</span><h4>${escape(c.scenario)}</h4><p>${escape(c.expected)}</p></article>`).join('')}</div></section>` : ''}
-${implementationHtml}
-${overview ? `<section id="implementation-overview"><p class="detail-kicker">IMPLEMENTATION / PUBLIC SCOPE</p><h2>${escape(overview.title)}</h2><p>${escape(overview.intro)}</p>${overview.steps.map(s=>`<article class="contribution-entry"><h3>${escape(s.title)}</h3><p>${escape(s.detail)}</p></article>`).join('')}<p class="code-note">${escape(overview.boundary)}</p></section>` : ''}
-${media.length ? `<section id="media"><p class="detail-kicker">PROJECT MEDIA</p><h2>이미지 · 프로젝트 자료</h2><p class="media-help">이미지를 선택하면 원본 크기로 열립니다.</p><div class="document-gallery">${media.map((m,i)=>m.type === 'video' ? `<figure class="media-video"><video src="${escape(mediaUrl(m.src))}"${m.poster ? ` poster="${escape(mediaUrl(m.poster))}"` : ''} autoplay muted loop playsinline preload="metadata" aria-label="${escape(m.alt)}"></video><figcaption><span>${escape(m.label || 'GAMEPLAY CLIP')}</span>${escape(m.caption)}</figcaption></figure>` : `<figure><a href="${escape(mediaUrl(m.src))}" target="_blank" rel="noopener noreferrer" aria-label="${escape(m.alt)} 원본 크기로 보기"><img src="${escape(mediaUrl(m.src))}" alt="${escape(m.alt)}" loading="lazy" decoding="async"></a><figcaption><span>${escape(m.label || 'PROJECT SCREENSHOT')}</span>${escape(m.caption)}</figcaption></figure>`).join('')}</div></section>` : ''}
-<section class="document-next"><h2>다른 프로젝트</h2><div>${config.projects.filter(p=>p.id!==project.id).map(p=>`<a href="./${p.id}.html">${escape(p.title)} ↗</a>`).join('')}</div></section>
-</article></div></main><footer class="section-wrap"><span>Pinut1 / Unity 클라이언트 개발</span><a href="${escape(config.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#">맨 위로 ↑</a></footer><p class="document-feedback" role="status" aria-live="polite"></p></body></html>`;
+  const overview = project.implementationOverview;
+  const cases = project.implementationCases || [];
+  const play = playHref(project, '../');
+  const html = `${head({ title: `${project.title} | 김영욱 포트폴리오`, description: `${project.summary} 담당: ${project.roleSummary}`, canonical: `${base}/projects/${project.id}`, image: cover ? `${base}/${cover.src.replace(/^\.\//, '')}` : `${base}/assets/portfolio-share.png`, prefix: '../' })}
+<body>${siteHeader('../')}
+<main class="page doc">
+<p class="crumb"><a href="../index.html#work">← 프로젝트 목록</a></p>
+<h1>${escape(project.title)}</h1>
+<p class="lead">${escape(project.summary)}</p>
+<p class="meta">${meta(project)}<br>담당: ${escape(project.roleSummary)}</p>
+<p class="actions">${play ? `<a class="button" href="${play}">브라우저에서 바로 플레이</a>` : ''}${isHttps(project.url) ? `<a class="button secondary" href="${escape(project.url)}" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>` : ''}</p>
+${project.tldr ? `<section class="summary"><ul>${project.tldr.map(t => `<li>${escape(t)}</li>`).join('')}</ul></section>` : ''}
+<section><h2>프로젝트</h2><p>${escape(project.description)}</p><ul>${project.features.map(f => `<li>${escape(f)}</li>`).join('')}</ul></section>
+<section id="contributions"><h2>내가 한 일</h2>${project.evidenceNote ? `<p class="note">${escape(project.evidenceNote)}</p>` : ''}${project.contributions.map(c => `<div class="entry"><h3>${escape(c.title)}</h3><p>${escape(c.detail)} ${commitLink(c.url)}</p></div>`).join('')}</section>
+${caseStudy && !network ? `<section><h2>${escape(caseStudy.title)}</h2><dl class="case">${[['문제', caseStudy.problem], ['어떻게', caseStudy.approach], ['결과', caseStudy.result]].map(([k, v]) => `<dt>${k}</dt><dd>${escape(v)}</dd>`).join('')}</dl><p>${commitLink(caseStudy.url, '근거 커밋')}</p></section>` : ''}
+${network ? `<section id="network-case"><h2>${escape(network.title)}</h2><p>${escape(network.intro)}</p><ol>${network.steps.map(s => `<li><strong>${escape(s.title)}</strong> — ${escape(s.detail)}</li>`).join('')}</ol><h3>고민한 점</h3>${network.decisions.map(d => `<div class="entry"><h4>${escape(d.title)}</h4><p>${escape(d.detail)}</p></div>`).join('')}<p class="file">${escape(network.sample.file)}</p><pre><code>${escape(network.sample.code)}</code></pre><p>${escape(network.sample.explanation)}</p><h3>확인한 상황</h3><ul>${network.checks.map(c => `<li><strong>${escape(c.scenario)}</strong> — ${escape(c.expected)}</li>`).join('')}</ul><p class="note">${escape(network.verification)} ${commitLink(network.url, '근거 커밋')}</p></section>` : ''}
+${cases.length ? `<section id="implementation"><h2>코드</h2><p class="note">공개 저장소의 커밋 시점 코드입니다. 제목을 누르면 펼쳐집니다.</p>${cases.map((s, i) => `<details id="implementation-${escape(s.id)}"${i === 0 ? ' open' : ''}><summary>${escape(s.title)}</summary><p class="file">${escape(s.file)} · ${s.lineStart}–${s.lineEnd}행 · ${external(s.sourceUrl, '원본')} · ${commitLink(s.url)}</p><pre><code>${escape(s.code)}</code></pre><ol>${s.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol><p><strong>왜 이렇게 했나</strong> ${escape(s.reason)}</p><p class="note">${escape(s.limit)}</p></details>`).join('')}</section>` : ''}
+${overview ? `<section><h2>${escape(overview.title)}</h2><p>${escape(overview.intro)}</p>${overview.steps.map(s => `<div class="entry"><h3>${escape(s.title)}</h3><p>${escape(s.detail)}</p></div>`).join('')}<p class="note">${escape(overview.boundary)}</p></section>` : ''}
+${media.length ? `<section><h2>화면</h2>${media.map(m => m.type === 'video' ? `<figure><video src="${escape(asset(m.src, '../'))}"${m.poster ? ` poster="${escape(asset(m.poster, '../'))}"` : ''} controls muted loop playsinline preload="metadata" aria-label="${escape(m.alt)}"></video><figcaption>${escape(m.caption)}</figcaption></figure>` : `<figure><a href="${escape(asset(m.src, '../'))}" target="_blank" rel="noopener noreferrer"><img src="${escape(asset(m.src, '../'))}" alt="${escape(m.alt)}" loading="lazy" decoding="async"></a><figcaption>${escape(m.caption)}</figcaption></figure>`).join('')}</section>` : ''}
+<section><h2>다른 프로젝트</h2><ul class="plain">${config.projects.filter(p => p.id !== project.id).map(p => `<li><a href="./${p.id}.html">${escape(p.title)}</a> — ${escape(p.summary)}</li>`).join('')}</ul></section>
+</main>${siteFooter('../')}<script src="../project.js" defer></script></body></html>
+`;
   await writeFile(`dist/projects/${project.id}.html`, html);
 }
-const urls = ['/', ...config.projects.map(p=>`/projects/${p.id}`)];
-await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url=>`<url><loc>${base}${url}</loc></url>`).join('')}</urlset>\n`);
-console.log(`Generated ${config.projects.length} standalone project pages and sitemap.`);
+
+// ── 메인 페이지 ─────────────────────────────────────
+const now = config.projects.find(p => p.id === config.now.project);
+const nowVideo = (now.media || []).find(m => m.type === 'video');
+const workItem = project => {
+  const cover = firstImage(project);
+  const play = playHref(project, './');
+  return `<article class="work-item"><a class="thumb" href="./projects/${project.id}.html">${cover ? `<img src="${escape(asset(cover.src, './'))}" alt="${escape(cover.alt)}" loading="lazy" decoding="async">` : ''}</a><div><h3><a href="./projects/${project.id}.html">${escape(project.title)}</a></h3><p class="meta">${meta(project)}</p><p>${escape(project.summary)}</p><ul>${project.contributions.slice(0, 3).map(c => `<li>${escape(c.title)} ${commitLink(c.url)}</li>`).join('')}</ul><p class="links"><a href="./projects/${project.id}.html">자세히 보기</a>${play ? ` · <a href="${play}">바로 플레이</a>` : ''}${isHttps(project.url) ? ` · ${external(project.url, 'GitHub')}` : ''}</p></div></article>`;
+};
+const index = `${head({ title: '김영욱 — Unity 클라이언트 개발 포트폴리오', description: config.intro[0], canonical: `${base}/`, image: `${base}/assets/portfolio-share.png`, prefix: './' })}
+<body>${siteHeader('./')}
+<main class="page">
+<section class="intro"><h1>${escape(config.headline)}</h1>${config.intro.map(p => `<p>${escape(p)}</p>`).join('')}<p class="links"><a href="mailto:${escape(config.email)}">${escape(config.email)}</a> · ${external(config.github, 'GitHub')} · <a href="./assets/portfolio-summary.pdf" download>지원용 요약 PDF</a></p></section>
+<section class="now"><h2>지금 만들고 있는 것</h2><div class="now-body">${nowVideo ? `<video src="${escape(asset(nowVideo.src, './'))}" poster="${escape(asset(nowVideo.poster || '', './'))}" autoplay muted loop playsinline preload="metadata" aria-label="${escape(nowVideo.alt)}"></video>` : ''}<div><h3>${escape(now.title)}</h3><p class="meta">${meta(now)}</p><p>${escape(config.now.text)}</p><p class="actions"><a class="button" href="${playHref(now, './')}">브라우저에서 바로 플레이</a><a class="button secondary" href="./projects/${now.id}.html">어떻게 만들었나</a></p></div></div></section>
+<section id="work"><h2>프로젝트</h2>${config.projects.map(workItem).join('')}</section>
+<section id="log"><h2>개발 기록</h2><p class="note">날짜는 커밋 기록 기준입니다.</p><ol class="log">${config.timeline.map(([date, tag, text, url]) => `<li><time>${escape(date)}</time><span class="tag">${escape(tag)}</span><span>${escape(text)}${url ? ` ${url.includes('/commit/') ? commitLink(url) : `<a href="${escape(url.replace(base, '.'))}">보기</a>`}` : ''}</span></li>`).join('')}</ol></section>
+<section id="career"><h2>경력 · 교육</h2><dl class="career">${config.career.map(([when, what, detail]) => `<dt>${escape(when)}</dt><dd><strong>${escape(what)}</strong><br>${escape(detail)}</dd>`).join('')}</dl></section>
+</main>${siteFooter('./')}</body></html>
+`;
+await writeFile('dist/index.html', index);
+
+const urls = ['/', ...config.projects.map(p => `/projects/${p.id}`)];
+await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url => `<url><loc>${base}${url}</loc></url>`).join('')}</urlset>\n`);
+console.log(`Generated index, ${config.projects.length} project pages and sitemap.`);

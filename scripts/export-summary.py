@@ -45,12 +45,12 @@ def banner(canvas, doc):
     canvas.line(42, 34, 553, 34)
     canvas.setFont('Portfolio', 7)
     canvas.setFillColor(muted)
-    canvas.drawString(42, 23, 'PINUT1 / UNITY CLIENT PORTFOLIO')
+    canvas.drawString(42, 23, '김영욱 (Pinut1) / Unity 클라이언트 포트폴리오')
     canvas.drawRightString(553, 23, str(doc.page))
     canvas.restoreState()
 
 out = root / 'dist/assets/portfolio-summary.pdf'
-doc = SimpleDocTemplate(str(out), pagesize=(595.28,841.89), rightMargin=42, leftMargin=42, topMargin=38, bottomMargin=48, title='Pinut1 - Unity 클라이언트 개발 포트폴리오', author='Pinut1')
+doc = SimpleDocTemplate(str(out), pagesize=(595.28,841.89), rightMargin=42, leftMargin=42, topMargin=38, bottomMargin=48, title='김영욱 - Unity 클라이언트 개발 포트폴리오', author='김영욱')
 story = [para('UNITY CLIENT / APPLICATION SUMMARY', 'kicker'), para('Pinut1\nUnity 클라이언트 개발 포트폴리오','title'), para(config['heroDescription']), Spacer(1,7), link(base,'웹 포트폴리오 전체 보기'),link(config['github'],'GitHub / Pinut1'),*([link('mailto:'+config['email'],'이메일 / '+config['email'])] if config.get('email') else []),Spacer(1,12)]
 img_path = root / 'dist/assets/pokechess-hero-poster.webp'
 story += [Image(str(img_path), width=511, height=287.44), Spacer(1,6), para('포케체스 실제 Unity 테스트 플레이. 테스트 기능으로 유닛을 배치하고 전투 영역만 잘랐습니다.','small'),Spacer(1,9),para('대표 작업과 담당 분야','h2')]

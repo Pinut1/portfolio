@@ -6,11 +6,7 @@ const shareImage = await readFile('dist/assets/portfolio-share.png');
 if (shareImage.toString('ascii', 1, 4) !== 'PNG' || shareImage.readUInt32BE(16) !== 1200 || shareImage.readUInt32BE(20) !== 630) throw new Error('Invalid sharing image dimensions');
 for (const file of ['robots.txt', 'sitemap.xml']) await access(`dist/${file}`);
 for (const match of html.matchAll(/(?:src|href)="\.\/([^"#]+)"/g)) await access(`dist/${match[1]}`);
-for (const file of ['app.js', 'portfolio.config.js', 'project.js']) new vm.Script(await readFile(`dist/${file}`, 'utf8'), { filename: file });
-const app = await readFile('dist/app.js', 'utf8');
-for (const match of app.matchAll(/querySelector\(['"]#([a-z-]+)['"]\)/g)) {
-  if (!html.includes(`id="${match[1]}"`)) throw new Error(`Missing UI element: ${match[1]}`);
-}
+for (const file of ['portfolio.config.js', 'project.js']) new vm.Script(await readFile(`dist/${file}`, 'utf8'), { filename: file });
 const context = { window: {} };
 vm.runInNewContext(await readFile('dist/portfolio.config.js', 'utf8'), context);
 const { projects } = context.window.portfolio;
