@@ -65,6 +65,7 @@ for project in config['projects']:
     if project.get('tldr'):story += [para('30초 요약','h2'),*[para(f'{i}. {t}') for i,t in enumerate(project['tldr'],1)],Spacer(1,4)]
     story += [para(project['description']),link(base+'/projects/'+project['id'],'프로젝트 상세 / 코드 / 이미지 보기')]
     if project.get('url'):story += [link(project['url'],'GitHub 저장소')]
+    if project.get('playUrl'):story += [link(base+'/'+project['playUrl'].lstrip('./'),'브라우저에서 바로 플레이 (PC)')]
     if project.get('networkCase'):story += [link(base+'/projects/'+project['id']+'#network-case','심화 사례: 재접속 결과·XP 복구 / 설계 선택과 추가 검증 시나리오')]
     story += [Spacer(1,9),para('담당 구현과 기여','h2')]
     for record in project.get('contributions',[]):

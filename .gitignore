@@ -9,3 +9,6 @@ node_modules/
 .env*
 applications/
 _workspace/
+
+# WebGL 빌드 산출물 (60MB+, Vercel CLI로만 배포)
+dist/play/*/Build/
