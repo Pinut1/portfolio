@@ -4,7 +4,7 @@ window.portfolio = {
   "github": "https://github.com/Pinut1",
   "heroDescription": "Unity와 C#으로 게임과 VR 훈련 콘텐츠를 만듭니다.\n재접속 후 결과가 어긋나거나 화면과 계산 좌표가 다른 것처럼, 상태가 맞지 않는 지점을 찾아 고치고 그 과정을 코드와 실행 화면으로 설명합니다.",
   "aboutLead": "플레이 흐름을 구현하고\n어긋난 상태의 원인을 찾습니다.",
-  "aboutText": "둥그리소프트에서 산업 안전교육 VR(LSMnM) 개발에 참여해 훈련 진행·평가 UI 연동·시나리오 검증을 맡았습니다. 협동 오토배틀러 포케체스에서는 코어·Photon 네트워크·전투·보드를 담당했고, 동방 탄막 로그라이크는 혼자 개발 중이며 루미아 보스까지 브라우저에서 플레이할 수 있습니다. 같은 회사 업무로 세명컴퓨터고등학교의 AI 활용 웹·앱 서비스 개발 강의(19일·114시간)에 보조강사로 참여해, 학생들이 AI 코딩 도구로 서비스를 만들고 배포·발표까지 가는 실습을 도왔습니다.",
+  "aboutText": "둥그리소프트에서 산업 안전교육 VR(LSMnM) 개발에 참여해 훈련 진행·평가 UI 연동·시나리오 검증을 맡았습니다. 협동 오토배틀러 포케체스에서는 코어·Photon 네트워크·전투·보드를 담당했고, 동방 탄막 로그라이크는 혼자 개발 중이며 데모 끝까지 브라우저에서 플레이할 수 있습니다. 같은 회사 업무로 세명컴퓨터고등학교의 AI 활용 웹·앱 서비스 개발 강의(19일·114시간)에 보조강사로 참여해, 학생들이 AI 코딩 도구로 서비스를 만들고 배포·발표까지 가는 실습을 도왔습니다.",
   "email": "iosac1111@naver.com",
   "projects": [
     {
@@ -376,6 +376,11 @@ window.portfolio = {
           "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/c15742c6d19c2a08016f12ed288293dd1a24867e"
         },
         {
+          "title": "격파 후 진행이 막히는 버그 수정과 자동 점검",
+          "detail": "루미아를 잡아도 포탈이 생기지 않아 2면으로 갈 수 없었습니다. 자식 보스가 isDead를 먼저 켜고 base.Die()를 불러 가드에 막혔고, 스펠카드 컷신은 보스 위에서 돌아 격파 순간 시간 복구가 끊겼습니다. 사망 마무리를 FinishDeath()로 분리하고 컷신을 GameDirector에서 돌리게 고친 뒤, 1면→2면→결산을 자동으로 진행하는 점검 스크립트로 확인했습니다.",
+          "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/efee273"
+        },
+        {
           "title": "보스 탄막 패턴",
           "detail": "루미아의 DarkSpread·ShadowBolt·NightRain 패턴과 치르노 2페이즈의 반사 레이저를 만들었습니다. 체력 구간에 따라 패턴이 바뀝니다.",
           "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/828aa7f2bbe0ddbdce627f92ff7af0c4ec2218ce"
@@ -434,7 +439,7 @@ window.portfolio = {
       ],
       "platform": "PC",
       "collaboration": "1인 개발 · 동방 팬 게임",
-      "summary": "혼자 개발 중인 탄막 로그라이크입니다. 루미아 보스까지 브라우저에서 플레이할 수 있습니다.",
+      "summary": "혼자 개발 중인 탄막 로그라이크입니다. 1면 루미아 → 2면 치르노 → 결산까지, 데모 전체를 브라우저에서 플레이할 수 있습니다.",
       "outcome": "BSP·MST 맵 생성과 깊이 기반 보스방 배치, 보스 패턴과 스펠카드 연출, 대화, 세이브·이월을 직접 만들었습니다.",
       "codeSample": {
         "file": "MapGenerator.cs · AssignRoomTypes / ConnectRoomsMST 발췌",
@@ -461,6 +466,24 @@ window.portfolio = {
           "code": "void AssignRoomTypes()\n{\n    // 시작방: 가장 왼쪽 아래\n    //var startRoom = Rooms.OrderBy(r => r.Center.x + r.Center.y).First();\n    //startRoom.RoomType = RoomType.Start;\n    //var startRoom = Rooms[0];\n    var startRoom = Rooms.OrderBy(r => r.depth).First();\n    startRoom.RoomType = RoomType.Start;\n    // 보스방: 가장 오른쪽 위\n    //var bossRoom = Rooms.OrderByDescending(r => r.Center.x + r.Center.y).First();\n    var bossRoom = Rooms.OrderBy(r => r.depth).Last();\n    bossRoom.RoomType = RoomType.Boss;\n\n    // 나머지 방에 특수 타입 배정\n    var remaining = Rooms.Where(r => r.RoomType == RoomType.Normal).ToList();\n    Shuffle(remaining);\n\n    int idx = 0;\n    for (int i = 0; i < shopRoomCount   && idx < remaining.Count; i++, idx++) remaining[idx].RoomType = RoomType.Shop;\n    for (int i = 0; i < gambleRoomCount  && idx < remaining.Count; i++, idx++) remaining[idx].RoomType = RoomType.Gamble;\n    for (int i = 0; i < secretRoomCount  && idx < remaining.Count; i++, idx++) remaining[idx].RoomType = RoomType.Secret;\n    // 나머지는 모두 Normal 유지\n}",
           "sourceUrl": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/blob/c15742c6d19c2a08016f12ed288293dd1a24867e/Assets/Scripts/MapGeneration/MapGenerator.cs#L143-L165",
           "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/c15742c6d19c2a08016f12ed288293dd1a24867e"
+        },
+        {
+          "id": "finish-death",
+          "title": "격파 이벤트가 오지 않던 사망 처리",
+          "purpose": "연출을 먼저 돌리는 보스도 OnBossDeath와 포탈까지 확실히 도달하게 합니다.",
+          "steps": [
+            "루미아·대요정의 Die()는 조명 복원 같은 연출을 위해 isDead를 먼저 켭니다.",
+            "기존에는 연출 뒤 base.Die()를 불렀는데, 첫 줄의 isDead 가드에 막혀 OnBossDeath가 호출되지 않았습니다.",
+            "가드 없는 사망 마무리를 FinishDeath()로 분리하고, 연출이 있는 보스는 이걸 호출하게 했습니다."
+          ],
+          "reason": "중복 사망 방지 가드는 유지하면서, '이미 죽기 시작한 보스가 마무리만 하는 경로'를 따로 열어야 했습니다.",
+          "limit": "Boss.cs의 Die/FinishDeath 전체입니다. 같은 커밋에서 스펠카드 컷신을 GameDirector에서 돌리도록 바꿔, 컷신 중 격파 시 timeScale이 0에 고정되던 문제도 고쳤습니다.",
+          "file": "Assets/Scripts/Enemy/Boss.cs",
+          "lineStart": 422,
+          "lineEnd": 446,
+          "code": "protected virtual void Die()\n{\n    if (isDead) return;\n    isDead = true;\n    FinishDeath();\n}\n\n/// <summary>\n/// 사망 마무리 (탄 소거·집계·격파 대사·OnBossDeath).\n/// 연출을 먼저 돌리려고 Die()에서 isDead를 미리 켠 자식은 base.Die() 대신 이걸 호출한다\n/// — base.Die()는 isDead 가드에 막혀 OnBossDeath가 오지 않는다.\n/// </summary>\nprotected void FinishDeath()\n{\n    StopAllCoroutines();\n\n    // 사망 시 탄막 소거\n    ClearAllBullets();\n\n    int score = bossData != null ? bossData.scoreValue : 50;\n    GameData.Instance?.AddEnemyKill(score);\n    GameData.Instance?.AddBossDefeat();\n\n    StartCoroutine(DieSequence());\n}",
+          "sourceUrl": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/blob/efee273/Assets/Scripts/Enemy/Boss.cs#L422-L446",
+          "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/efee273"
         },
         {
           "id": "boss-dialogue",
@@ -519,8 +542,9 @@ window.portfolio = {
       ],
       "period": "2026.02 ~ 개발 중",
       "tldr": [
-        "혼자 기획하고 만들고 있는 탄막 로그라이크입니다. 지금은 루미아 보스까지 브라우저에서 바로 플레이할 수 있고, 치르노 보스를 만들고 있습니다.",
+        "혼자 기획하고 만들고 있는 탄막 로그라이크입니다. 1면 루미아와 2면 치르노를 거쳐 결산까지, 데모 전체를 브라우저에서 바로 플레이할 수 있습니다.",
         "가장 고민한 문제: 매번 다른 맵에서 보스방이 시작방 바로 옆에 붙는 것. 복도로 연결하는 순서대로 깊이를 기록해 가장 먼 방을 보스방으로 정했습니다.",
+        "보스를 잡아도 다음 면으로 못 넘어가던 버그를 찾아 고쳤습니다. 원인은 사망 처리의 isDead 가드와 보스 위에서 돌던 컷신 코루틴이었고, 1면→2면→결산 자동 점검으로 검증했습니다.",
         "코드는 AI 코딩 도구와 함께 썼습니다. 무엇을 만들지 정하고, 돌려 보며 확인하고, 이상하면 원인을 좁혀 다시 고치는 식으로 진행했습니다."
       ],
       "playUrl": "./play/touhou/"
@@ -643,9 +667,15 @@ window.portfolio = {
   ],
   "now": {
     "project": "bullet-rhapsody",
-    "text": "혼자 만들고 있는 탄막 로그라이크입니다. 매번 다른 던전을 지나 보스를 잡는 구조이고, 지금은 루미아 보스까지 플레이할 수 있습니다. 다음 목표는 치르노 보스를 끝내는 것입니다."
+    "text": "혼자 만들고 있는 탄막 로그라이크입니다. 매번 다른 던전을 지나 보스를 잡는 구조이고, 1면 루미아와 2면 치르노를 거쳐 결산까지 플레이할 수 있습니다. 다음 목표는 런마다 다른 빌드를 만드는 퍽(성장) 시스템입니다."
   },
   "timeline": [
+    [
+      "2026.12.01",
+      "동방",
+      "격파 후 진행이 막히던 버그 수정, 1면→2면→결산 자동 점검 통과",
+      "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/efee273"
+    ],
     [
       "2026.12.01",
       "동방",
