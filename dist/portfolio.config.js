@@ -361,11 +361,11 @@ window.portfolio = {
       "coverCaption": "PATTERNS · ROOMS · EXPLORATION",
       "visual": "bullet",
       "status": "공개 소스 · 1인 개발 · 개발 중",
-      "description": "동방 세계관을 바탕으로 탄막 전투와 절차적 던전 탐색을 결합한 팬 게임입니다. 방과 복도를 생성하고 전투·보스·상점·보상으로 이어지는 탐색 흐름을 만듭니다.",
+      "description": "동방 세계관을 바탕으로 탄막 전투와 절차적 던전 탐색을 결합한 팬 게임입니다. 매번 다른 던전을 지나며 퍽을 골라 런마다 다른 빌드를 만들고, 보스를 잡아 다음 면으로 갑니다.",
       "features": [
         "BSP 공간 분할과 MST 기반 방·복도 연결",
         "체력 구간에 따라 바뀌는 보스 탄막 패턴",
-        "무기·인벤토리·상점·보상과 대화 시스템"
+        "전투방마다 퍽 3택1, 태그 시너지 빌드와 런 사이 영구 강화"
       ],
       "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody",
       "roleSummary": "기획 · 맵 생성 · 보스 탄막 · 전투 · UI · 사운드 (1인 개발)",
@@ -379,6 +379,21 @@ window.portfolio = {
           "title": "격파 후 진행이 막히는 버그 수정과 자동 점검",
           "detail": "루미아를 잡아도 포탈이 생기지 않아 2면으로 갈 수 없었습니다. 자식 보스가 isDead를 먼저 켜고 base.Die()를 불러 가드에 막혔고, 스펠카드 컷신은 보스 위에서 돌아 격파 순간 시간 복구가 끊겼습니다. 사망 마무리를 FinishDeath()로 분리하고 컷신을 GameDirector에서 돌리게 고친 뒤, 1면→2면→결산을 자동으로 진행하는 점검 스크립트로 확인했습니다.",
           "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/efee273"
+        },
+        {
+          "title": "퍽·칩 빌드 (런 성장)",
+          "detail": "전투방을 정리할 때마다 퍽 3장 중 1장을 고릅니다. 퍽 20종에 화력·탄막·기동·생존·사냥 태그를 달아 같은 태그 2·4개에서 시너지가 붙고, 처치·피격·방 정리·구르기에 반응하는 트리거형 퍽은 RunEvents로 연결했습니다. 무기 데이터(공유 ScriptableObject)를 직접 바꾸지 않고 PlayerPerks에서 배율을 읽어 가게 했습니다. 무기는 기본 권총 하나로 줄여 빌드가 퍽으로만 갈리게 했습니다.",
+          "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/e11cadf"
+        },
+        {
+          "title": "메타 성장 (영구 강화)",
+          "detail": "런에서 모은 조각으로 영원정에서 시작 퍽, 다시 뽑기, 선택지 4장, 희귀 확률 같은 강화 7종을 삽니다. 강화 창은 코드로 만들고, 세이브 슬롯을 백업·복원하는 자동 점검으로 구매와 적용을 확인했습니다.",
+          "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/a037e3b"
+        },
+        {
+          "title": "맵이 짧게 나오던 BSP 분할 버그 수정",
+          "detail": "퍽 점검 중 전투방이 없는 맵이 나와 맵 생성을 500회 자동으로 돌려 보니, 52%가 목표 방 수에 못 미치고 7%는 전투방이 아예 없었습니다. 가장 큰 영역이 더 쪼갤 수 없는 모양이면 분할이 멈추는 게 원인이었고, 쪼갤 수 있는 영역 중 가장 큰 것을 고르게 바꿔 0%로 만들었습니다.",
+          "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/65de369"
         },
         {
           "title": "보스 탄막 패턴",
@@ -439,8 +454,8 @@ window.portfolio = {
       ],
       "platform": "PC",
       "collaboration": "1인 개발 · 동방 팬 게임",
-      "summary": "혼자 개발 중인 탄막 로그라이크입니다. 1면 루미아 → 2면 치르노 → 결산까지, 데모 전체를 브라우저에서 플레이할 수 있습니다.",
-      "outcome": "BSP·MST 맵 생성과 깊이 기반 보스방 배치, 보스 패턴과 스펠카드 연출, 대화, 세이브·이월을 직접 만들었습니다.",
+      "summary": "혼자 개발 중인 탄막 로그라이크입니다. 1면 루미아 → 2면 치르노 → 결산까지, 퍽을 골라 빌드를 만들며 데모 전체를 브라우저에서 플레이할 수 있습니다.",
+      "outcome": "BSP·MST 맵 생성과 깊이 기반 보스방 배치, 보스 패턴과 스펠카드 연출, 퍽·시너지 빌드와 영구 강화, 대화, 세이브·이월을 직접 만들었습니다.",
       "codeSample": {
         "file": "MapGenerator.cs · AssignRoomTypes / ConnectRoomsMST 발췌",
         "code": "// MST로 방을 하나씩 붙이면서 시작방에서의 깊이를 기록\ninTree.Add(bestB);\nbestB.depth = bestA.depth + 1;\n\n// 복도 연결이 끝난 뒤 깊이로 시작방·보스방 결정\nvar startRoom = Rooms.OrderBy(r => r.depth).First();\nstartRoom.RoomType = RoomType.Start;\nvar bossRoom = Rooms.OrderBy(r => r.depth).Last();\nbossRoom.RoomType = RoomType.Boss;",
@@ -484,6 +499,25 @@ window.portfolio = {
           "code": "protected virtual void Die()\n{\n    if (isDead) return;\n    isDead = true;\n    FinishDeath();\n}\n\n/// <summary>\n/// 사망 마무리 (탄 소거·집계·격파 대사·OnBossDeath).\n/// 연출을 먼저 돌리려고 Die()에서 isDead를 미리 켠 자식은 base.Die() 대신 이걸 호출한다\n/// — base.Die()는 isDead 가드에 막혀 OnBossDeath가 오지 않는다.\n/// </summary>\nprotected void FinishDeath()\n{\n    StopAllCoroutines();\n\n    // 사망 시 탄막 소거\n    ClearAllBullets();\n\n    int score = bossData != null ? bossData.scoreValue : 50;\n    GameData.Instance?.AddEnemyKill(score);\n    GameData.Instance?.AddBossDefeat();\n\n    StartCoroutine(DieSequence());\n}",
           "sourceUrl": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/blob/efee273/Assets/Scripts/Enemy/Boss.cs#L422-L446",
           "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/efee273"
+        },
+        {
+          "id": "bsp-split-stall",
+          "title": "쪼갤 수 있는 영역 중 가장 큰 것부터 나누기",
+          "purpose": "목표 방 수에 닿을 때까지 BSP 분할이 멈추지 않게 합니다.",
+          "steps": [
+            "MapGenSmokeTest로 같은 시드에서 Generate()를 500회 돌려 방 수를 셌습니다. 262회(52%)가 목표 11개에 못 미쳤고 최소 3개, 36회는 전투방이 없었습니다.",
+            "기존 루프는 매번 가장 큰 잎만 골랐는데, 그 잎이 가늘고 길어 더 쪼갤 수 없으면 다른 잎이 남아 있어도 분할을 멈췄습니다.",
+            "넓이 순으로 잎을 돌며 TrySplit에 성공하는 첫 잎을 나누고, 어느 잎도 나눌 수 없을 때만 멈추게 했습니다. 그래도 모자라면 처음부터 다시 분할합니다(최대 20회).",
+            "같은 시드로 500회 다시 돌려 목표 미달 0회를 확인했습니다."
+          ],
+          "reason": "평소 플레이에서는 맵이 조금 짧은 정도로만 보여 눈에 띄지 않았습니다. 전투방에서 퍽을 주는 기능을 넣으면서 '전투방 0개'가 진행을 막는 문제가 됐고, 손으로 몇 판 해서는 확률을 알 수 없어 반복 생성으로 측정했습니다.",
+          "limit": "SplitLeaves 함수 전체입니다. 재시도(최대 20회)는 같은 커밋의 Generate()에 있습니다. 분할 위치는 여전히 무작위라 방 크기 분포는 바꾸지 않았습니다.",
+          "file": "Assets/Scripts/MapGeneration/MapGenerator.cs",
+          "lineStart": 99,
+          "lineEnd": 121,
+          "code": "List<BSPNode> SplitLeaves(int targetRooms)\n{\n    var leaves = new List<BSPNode>\n    {\n        new BSPNode(new RectInt(0, 0, mapWidth, mapHeight))\n    };\n\n    while (leaves.Count < targetRooms)\n    {\n        bool split = false;\n        foreach (var leaf in leaves.OrderByDescending(l => l.Rect.width * l.Rect.height).ToList())\n        {\n            if (!TrySplit(leaf, out var left, out var right)) continue;\n            leaves.Remove(leaf);\n            leaves.Add(left);\n            leaves.Add(right);\n            split = true;\n            break;\n        }\n        if (!split) break;\n    }\n    return leaves;\n}",
+          "sourceUrl": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/blob/65de369/Assets/Scripts/MapGeneration/MapGenerator.cs#L99-L121",
+          "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/65de369"
         },
         {
           "id": "boss-dialogue",
@@ -667,9 +701,21 @@ window.portfolio = {
   ],
   "now": {
     "project": "bullet-rhapsody",
-    "text": "혼자 만들고 있는 탄막 로그라이크입니다. 매번 다른 던전을 지나 보스를 잡는 구조이고, 1면 루미아와 2면 치르노를 거쳐 결산까지 플레이할 수 있습니다. 다음 목표는 런마다 다른 빌드를 만드는 퍽(성장) 시스템입니다."
+    "text": "혼자 만들고 있는 탄막 로그라이크입니다. 매번 다른 던전에서 퍽을 골라 빌드를 만들며 보스를 잡는 구조이고, 1면 루미아와 2면 치르노를 거쳐 결산까지 플레이할 수 있습니다. 다음 목표는 홍마관(3면 메이링부터)입니다."
   },
   "timeline": [
+    [
+      "2026.12.13",
+      "동방",
+      "퍽·태그 시너지(칩 빌드)와 영구 강화 추가, 무기는 권총 하나로 — 플레이 빌드 갱신",
+      "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/pull/12"
+    ],
+    [
+      "2026.12.09",
+      "동방",
+      "맵의 52%가 짧게 나오던 BSP 분할 버그를 500회 자동 생성으로 찾아 0%로 수정",
+      "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/65de369"
+    ],
     [
       "2026.12.01",
       "동방",
