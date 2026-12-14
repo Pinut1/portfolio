@@ -459,7 +459,7 @@ window.portfolio = {
           "src": "./assets/bullet-rhapsody-dialogue.webp",
           "label": "BOSS DIALOGUE",
           "alt": "보스 등장 대화 화면. 레이센과 루미아 스탠딩 일러스트 아래 대사가 타자기 효과로 출력됩니다.",
-          "caption": "보스 등장 대화 — 직접 연결한 대화 시스템입니다. 말하는 캐릭터가 밝게 표시되고 대사는 타자기 효과로 출력됩니다."
+          "caption": "보스 등장 대화 — 직접 연결한 대화 시스템입니다. 스탠딩 일러스트는 AI 이미지 생성 도구로 만든 그림입니다. 말하는 캐릭터가 밝게 표시되고 대사는 타자기 효과로 출력됩니다."
         }
       ],
       "platform": "PC",
@@ -472,7 +472,7 @@ window.portfolio = {
         "explanation": "화면 좌표 대신 복도로 이어진 거리(트리 깊이)로 방 역할을 정합니다. 그래서 타입 배정을 MST 연결 다음으로 옮겼습니다.",
         "url": "https://github.com/Pinut1/TouHou_-Bullet_Rhapsody/commit/c15742c6d19c2a08016f12ed288293dd1a24867e"
       },
-      "evidenceNote": "1인 개발 프로젝트입니다. 코드는 AI 코딩 도구와 함께 작성했고, 2026년 4월 중순 이후 커밋에는 Claude 공동 작성 표기가 남아 있습니다.",
+      "evidenceNote": "1인 개발 프로젝트입니다. 코드는 AI 코딩 도구와 함께 작성했고, 2026년 4월 중순 이후 커밋에는 Claude 공동 작성 표기가 남아 있습니다. 캐릭터 일러스트는 AI 이미지 생성 도구로 만든 그림이며 직접 그리지 않았습니다. 3면 메이링은 아직 임시 도형 그림입니다.",
       "implementationCases": [
         {
           "id": "bsp-boss-room",
