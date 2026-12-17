@@ -4,7 +4,7 @@ import vm from 'node:vm';
 const context = { window: {} };
 vm.runInNewContext(await readFile('dist/portfolio.config.js', 'utf8'), context);
 const config = context.window.portfolio;
-const base = 'https://my-portfolio-delta-fawn-25.vercel.app';
+const base = 'https://kimyoungwook.vercel.app';
 const escape = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isHttps = url => /^https:\/\//.test(url || '');
 const shortSha = url => (url.match(/\/commit\/([0-9a-f]{7})/) || [])[1];

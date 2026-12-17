@@ -754,7 +754,7 @@ window.portfolio = {
       "2026.12.01",
       "동방",
       "WebGL로 빌드해 브라우저에서 플레이할 수 있게 공개",
-      "https://my-portfolio-delta-fawn-25.vercel.app/play/touhou/"
+      "https://kimyoungwook.vercel.app/play/touhou/"
     ],
     [
       "2026.08.22",

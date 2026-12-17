@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /for/
 Allow: /
 
-Sitemap: https://my-portfolio-delta-fawn-25.vercel.app/sitemap.xml
+Sitemap: https://kimyoungwook.vercel.app/sitemap.xml

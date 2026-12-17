@@ -20,7 +20,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image, Page
 root = Path(__file__).resolve().parents[1]
 raw = (root / 'dist/portfolio.config.js').read_text(encoding='utf-8')
 config = json.loads(raw[raw.index('{'):raw.rindex('}')+1])
-base = 'https://my-portfolio-delta-fawn-25.vercel.app'
+base = 'https://kimyoungwook.vercel.app'
 font_root = Path('C:/Windows/Fonts')
 pdfmetrics.registerFont(TTFont('Portfolio', str(font_root / 'malgun.ttf')))
 pdfmetrics.registerFont(TTFont('PortfolioBold', str(font_root / 'malgunbd.ttf')))
