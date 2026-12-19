@@ -8,6 +8,99 @@ window.portfolio = {
   "email": "iosac1111@naver.com",
   "projects": [
     {
+      "id": "table-order",
+      "title": "한끼식당 테이블오더",
+      "subtitle": "QR 주문 · 실시간 주방 · 메뉴 운영 + LLM 번역·추천",
+      "category": "service",
+      "label": "TABLE ORDER",
+      "year": "2026",
+      "tags": [
+        "Flutter",
+        "Node.js",
+        "Supabase",
+        "LLM"
+      ],
+      "art": "web",
+      "status": "공개 소스 · 운영 중인 데모",
+      "period": "2026.12 ~ 진행 중",
+      "collaboration": "1인 (AI 코딩 도구 + 다른 AI로 교차 검토)",
+      "platform": "Flutter Web · Node.js(Vercel) · Supabase(Postgres·RLS·Realtime)",
+      "summary": "손님이 테이블 QR로 외국어 메뉴를 보고 주문하면 사장님 화면에 한국어로 실시간으로 뜨는 테이블오더입니다. 품절·가격·번역도 사장님이 직접 관리합니다.",
+      "outcome": "라이브 데모로 손님 주문 → 사장님 실시간 접수 → 조리 → 손님 화면 반영, 사장님 품절 → 손님 화면 즉시 반영까지 동작합니다.",
+      "roleSummary": "기획 · Flutter 앱 · Node API · DB 설계(RLS) · LLM 파이프라인 · 배포·운영",
+      "url": "https://github.com/Pinut1/table-order",
+      "liveUrl": "https://kimyoungwook-tableorder.vercel.app",
+      "tldr": [
+        "테이블 QR 주문 → 사장님 칸반에 실시간(한국어) → 조리·완료 → 손님 화면 \"내 주문\" 반영",
+        "주문은 서버가 DB 가격·품절로 다시 계산하고, 같은 주문이 동시에 다섯 번 와도 한 건만 — 실제 DB에서 43개 항목으로 확인",
+        "LLM으로 영어·베트남어 메뉴 번역과 \"안 매운 걸로 든든하게\" 같은 말로 추천. AI 번역은 사장님이 확인해야 손님에게 나감",
+        "단계마다 다른 AI(Gemini)에게 설계·코드 검토를 맡겨 보안 문제를 찾아 고침 — 검토 원문을 저장소에 공개"
+      ],
+      "description": "식당 테이블오더·주문 관리 같은 매장용 서비스를 생각하며 만든 데모입니다. 손님 화면은 한국어·영어·베트남어로 보이고, 주방에는 항상 한국어로 보입니다. 손님은 로그인 없이 QR로 주문하고, 사장님은 데모 계정으로 바로 들어가 주문과 메뉴를 관리할 수 있습니다.",
+      "features": [
+        "손님: 테이블 QR(?table=N), 다국어 메뉴, AI 메뉴 추천, 장바구니·주문, 내 주문 상태 확인",
+        "사장님: 접수 → 조리 중 → 완료 칸반(실시간), 오늘 매출·인기 메뉴, 테이블 QR 출력",
+        "메뉴 관리: 품절·가격·한국어 설명 수정, AI 번역 초안 → 사장님 확인 → 저장",
+        "운영: 실시간 연결 자동 복구, 매일 데모 주문·메뉴 정리(Cron), CI, 테스트 Flutter 43 · API 65"
+      ],
+      "evidenceNote": "AI 코딩 도구(Claude Code)로 만들었습니다. 무엇을 만들고 어떤 위험을 막을지는 제가 정했고, 단계마다 Gemini에게 설계·코드 검토를 맡겨 지적을 판단해 반영했습니다. 커밋에 공동 작성 표기가 남아 있습니다.",
+      "contributions": [
+        {
+          "title": "가격 조작·중복 주문을 DB가 막게",
+          "detail": "손님은 메뉴 id와 수량만 보내고, 가격과 품절은 DB 함수가 다시 계산합니다. (매장, 주문 키) UNIQUE로 같은 주문이 동시에 와도 한 건만 저장되고, 주문하는 동안 메뉴 행을 잠가 품절 변경과 겹치지 않게 했습니다.",
+          "url": "https://github.com/Pinut1/table-order/commit/5c2e76d1c688b8970b74e1a09df2d00ca4f6a0c0"
+        },
+        {
+          "title": "손님 조회 비밀값이 사장님 화면으로 새지 않게",
+          "detail": "첫 설계에서는 손님 주문 조회용 토큰이 주문 표에 있어, 누구나 쓰는 데모 사장님 계정의 실시간 메시지로 보였습니다. Gemini 검토에서 찾았고, 토큰을 별도 표로 분리해 사장님·실시간 어디에도 실리지 않게 했습니다.",
+          "url": "https://github.com/Pinut1/table-order/commit/5c2e76d1c688b8970b74e1a09df2d00ca4f6a0c0"
+        },
+        {
+          "title": "사람이 확인하는 AI 번역",
+          "detail": "번역마다 \"번역할 때의 한국어 원문 해시\"를 저장합니다. 사장님이 한국어를 고치면 그 번역은 손님에게 숨기고, AI 초안을 사장님이 고쳐 저장할 때 원문이 그대로인지 다시 확인합니다.",
+          "url": "https://github.com/Pinut1/table-order/commit/7e8e398927086e9f97596cdf4d1a8ec9fab18675"
+        },
+        {
+          "title": "LLM이 틀리거나 느려도 주문은 계속",
+          "detail": "LLM 답은 서버에서 메뉴·판매 중인 항목만 남기고, 15초 안에 안 오면 키워드 추천과 기본 번역으로 내려갑니다. 메뉴 설명에 넣은 지시문(프롬프트 인젝션)도 데이터로만 다룹니다.",
+          "url": "https://github.com/Pinut1/table-order/commit/7e8e398927086e9f97596cdf4d1a8ec9fab18675"
+        }
+      ],
+      "caseStudy": {
+        "title": "같은 주문이 두 번 들어가지 않게",
+        "problem": "손님이 주문 버튼을 연타하거나, 응답을 못 받고 다시 누르거나, 주문 중에 장바구니를 고치면 주문이 두 번 들어가거나 엉뚱한 주문이 될 수 있습니다.",
+        "approach": "장바구니마다 주문 키를 만들고 장바구니가 바뀌면 새 키를 씁니다. 서버는 매장·테이블·품목으로 만든 해시와 키를 함께 저장해, 같은 키에 같은 내용이면 처음 주문을 돌려주고 다른 내용이면 거절합니다. DB의 UNIQUE 제약이 동시 요청까지 막습니다.",
+        "result": "실제 DB에서 같은 주문을 동시에 5번 보내 1건만 생기는 것, 같은 키로 다른 테이블 주문은 거절되는 것을 확인했습니다. 앱 쪽 회귀 테스트가 제가 새로 만든 동시 저장 버그를 잡아낸 적도 있습니다.",
+        "url": "https://github.com/Pinut1/table-order/commit/5c2e76d1c688b8970b74e1a09df2d00ca4f6a0c0"
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "./assets/tableorder-menu-admin.webp",
+          "alt": "사장님 메뉴 관리 화면. 메뉴마다 품절 스위치, 수정 버튼, 영어·베트남어 번역 상태와 AI 번역 초안 버튼이 있습니다.",
+          "caption": "메뉴 관리 — 품절·가격·설명 수정, 언어별 번역 상태와 AI 번역 초안."
+        },
+        {
+          "type": "image",
+          "src": "./assets/tableorder-owner.webp",
+          "alt": "사장님 칸반. 5번 테이블 김치찌개 주문이 조리 중 칸에 있고 오늘 주문·매출이 위에 보입니다.",
+          "caption": "사장님 화면 — 손님 주문이 실시간으로 들어오고 접수 → 조리 중 → 완료로 넘깁니다. 주방에는 항상 한국어 메뉴명."
+        },
+        {
+          "type": "image",
+          "src": "./assets/tableorder-guest-vi.webp",
+          "alt": "베트남어 손님 화면. 아래에 내 주문 #0995 조리 중(Đang nấu)이 보입니다.",
+          "caption": "손님 화면(베트남어) — QR로 들어와 주문하면 아래 \"내 주문\"에 진행 상태가 바뀝니다."
+        },
+        {
+          "type": "image",
+          "src": "./assets/tableorder-soldout.webp",
+          "alt": "영어 손님 화면에서 김치찌개 카드가 흐려지고 Sold out 배지가 붙어 있습니다.",
+          "caption": "사장님이 품절을 켜면 손님 화면에 새로고침 없이 \"Sold out\"이 뜨고 담기가 막힙니다."
+        }
+      ]
+    },
+    {
       "id": "pokechess",
       "title": "포케체스",
       "subtitle": "PokeChess · 협동 PvE 오토배틀러",
@@ -703,9 +796,9 @@ window.portfolio = {
       ]
     }
   ],
-  "headline": "Unity로 게임과 VR 콘텐츠를 만드는 김영욱입니다.",
+  "headline": "Unity와 Flutter로 게임부터 매장 서비스까지 끝까지 만드는 김영욱입니다.",
   "intro": [
-    "둥그리소프트에서 3개월 동안 산업 안전교육 VR을 만들었고, 지금은 혼자 탄막 로그라이크를 만들고 있습니다. 6인 팀 오토배틀러에서는 Photon 네트워크와 전투, 보드를 맡았습니다.",
+    "둥그리소프트에서 3개월 동안 산업 안전교육 VR을 만들었고, 지금은 Flutter 테이블오더와 탄막 로그라이크를 만들고 있습니다. 6인 팀 오토배틀러에서는 Photon 네트워크와 전투, 보드를 맡았습니다.",
     "코드는 AI 코딩 도구와 함께 씁니다. 저는 무엇을 만들지 정하고, 직접 돌려 보면서 맞는지 확인하고, 이상하면 한 번 더 생각합니다. 한 문제에 빠지면 밥도 거르는 편입니다.",
     "팀 프로젝트를 하면서 제일 어려웠던 건 코드보다 팀원들과 맞춰 가는 일이었습니다."
   ],
@@ -714,6 +807,24 @@ window.portfolio = {
     "text": "혼자 만들고 있는 탄막 로그라이크입니다. 매번 다른 던전에서 퍽을 골라 빌드를 만들며 보스를 잡는 구조이고, 1면 루미아, 2면 치르노, 3면 메이링을 거쳐 결산까지 플레이할 수 있습니다. 다음 목표는 홍마관의 나머지 보스입니다."
   },
   "timeline": [
+    [
+      "2026.12.19",
+      "테이블오더",
+      "사장님 메뉴 관리(품절·가격) + 사람이 확인하는 AI 번역, 손님 화면 실시간 품절",
+      "https://github.com/Pinut1/table-order/pull/3"
+    ],
+    [
+      "2026.12.19",
+      "테이블오더",
+      "실시간 주문(Supabase RLS·Realtime) — QR 주문이 사장님 화면에 바로",
+      "https://github.com/Pinut1/table-order/pull/2"
+    ],
+    [
+      "2026.12.18",
+      "테이블오더",
+      "Flutter 테이블오더 첫 배포 — 다국어 메뉴, LLM 번역·추천",
+      "https://kimyoungwook-tableorder.vercel.app"
+    ],
     [
       "2026.12.16",
       "동방",

@@ -23,7 +23,7 @@ const head = ({ title, description, canonical, image, prefix }) => `<!doctype ht
 <link rel="canonical" href="${canonical}"><link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${prefix}style.css"></head>`;
 
 const siteHeader = prefix => `<header class="site-header"><a class="site-name" href="${prefix}index.html">김영욱</a><nav aria-label="주 메뉴"><a href="${prefix}index.html#work">프로젝트</a><a href="${prefix}index.html#log">개발 기록</a><a href="${prefix}index.html#career">경력</a><a href="${escape(config.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></nav></header>`;
-const siteFooter = prefix => `<footer class="site-footer"><span>김영욱 (Pinut1) · Unity 클라이언트 개발</span><a href="mailto:${escape(config.email)}">${escape(config.email)}</a><a href="${escape(config.github)}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${prefix}assets/portfolio-summary.pdf" download>요약 PDF</a></footer>`;
+const siteFooter = prefix => `<footer class="site-footer"><span>김영욱 (Pinut1) · Unity · Flutter 개발</span><a href="mailto:${escape(config.email)}">${escape(config.email)}</a><a href="${escape(config.github)}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${prefix}assets/portfolio-summary.pdf" download>요약 PDF</a></footer>`;
 
 await mkdir('dist/projects', { recursive: true });
 
@@ -43,7 +43,7 @@ for (const project of config.projects) {
 <h1>${escape(project.title)}</h1>
 <p class="lead">${escape(project.summary)}</p>
 <p class="meta">${meta(project)}<br>담당: ${escape(project.roleSummary)}</p>
-<p class="actions">${play ? `<a class="button" href="${play}">브라우저에서 바로 플레이</a>` : ''}${isHttps(project.url) ? `<a class="button secondary" href="${escape(project.url)}" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>` : ''}</p>
+<p class="actions">${isHttps(project.liveUrl) ? `<a class="button" href="${escape(project.liveUrl)}" target="_blank" rel="noopener noreferrer">라이브 데모 열기</a>` : ''}${play ? `<a class="button" href="${play}">브라우저에서 바로 플레이</a>` : ''}${isHttps(project.url) ? `<a class="button secondary" href="${escape(project.url)}" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>` : ''}</p>
 ${project.tldr ? `<section class="summary"><ul>${project.tldr.map(t => `<li>${escape(t)}</li>`).join('')}</ul></section>` : ''}
 <section><h2>프로젝트</h2><p>${escape(project.description)}</p><ul>${project.features.map(f => `<li>${escape(f)}</li>`).join('')}</ul></section>
 <section id="contributions"><h2>내가 한 일</h2>${project.evidenceNote ? `<p class="note">${escape(project.evidenceNote)}</p>` : ''}${project.contributions.map(c => `<div class="entry"><h3>${escape(c.title)}</h3><p>${escape(c.detail)} ${commitLink(c.url)}</p></div>`).join('')}</section>
@@ -64,9 +64,9 @@ const nowVideo = (now.media || []).find(m => m.type === 'video');
 const workItem = project => {
   const cover = firstImage(project);
   const play = playHref(project, './');
-  return `<article class="work-item"><a class="thumb" href="./projects/${project.id}.html">${cover ? `<img src="${escape(asset(cover.src, './'))}" alt="${escape(cover.alt)}" loading="lazy" decoding="async">` : ''}</a><div><h3><a href="./projects/${project.id}.html">${escape(project.title)}</a></h3><p class="meta">${meta(project)}</p><p>${escape(project.summary)}</p><ul>${project.contributions.slice(0, 3).map(c => `<li>${escape(c.title)} ${commitLink(c.url)}</li>`).join('')}</ul><p class="links"><a href="./projects/${project.id}.html">자세히 보기</a>${play ? ` · <a href="${play}">바로 플레이</a>` : ''}${isHttps(project.url) ? ` · ${external(project.url, 'GitHub')}` : ''}</p></div></article>`;
+  return `<article class="work-item"><a class="thumb" href="./projects/${project.id}.html">${cover ? `<img src="${escape(asset(cover.src, './'))}" alt="${escape(cover.alt)}" loading="lazy" decoding="async">` : ''}</a><div><h3><a href="./projects/${project.id}.html">${escape(project.title)}</a></h3><p class="meta">${meta(project)}</p><p>${escape(project.summary)}</p><ul>${project.contributions.slice(0, 3).map(c => `<li>${escape(c.title)} ${commitLink(c.url)}</li>`).join('')}</ul><p class="links"><a href="./projects/${project.id}.html">자세히 보기</a>${isHttps(project.liveUrl) ? ` · ${external(project.liveUrl, '라이브 데모')}` : ''}${play ? ` · <a href="${play}">바로 플레이</a>` : ''}${isHttps(project.url) ? ` · ${external(project.url, 'GitHub')}` : ''}</p></div></article>`;
 };
-const index = `${head({ title: '김영욱 — Unity 클라이언트 개발 포트폴리오', description: config.intro[0], canonical: `${base}/`, image: `${base}/assets/portfolio-share.png`, prefix: './' })}
+const index = `${head({ title: '김영욱 — Unity · Flutter 개발 포트폴리오', description: config.intro[0], canonical: `${base}/`, image: `${base}/assets/portfolio-share.png`, prefix: './' })}
 <body>${siteHeader('./')}
 <main class="page">
 <section class="intro"><h1>${escape(config.headline)}</h1>${config.intro.map(p => `<p>${escape(p)}</p>`).join('')}<p class="links"><a href="mailto:${escape(config.email)}">${escape(config.email)}</a> · ${external(config.github, 'GitHub')} · <a href="./assets/portfolio-summary.pdf" download>지원용 요약 PDF</a></p></section>
