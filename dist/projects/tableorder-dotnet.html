@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TableOrder .NET | 김영욱 포트폴리오</title><meta name="description" content="테이블오더의 주문 API를 C#으로 다시 만든 서버입니다. 동시에 들어온 주문과 품절 처리를 실제 PostgreSQL에서 테스트합니다. 담당: API · DB 설계 · 테스트">
+<meta property="og:title" content="TableOrder .NET | 김영욱 포트폴리오"><meta property="og:description" content="테이블오더의 주문 API를 C#으로 다시 만든 서버입니다. 동시에 들어온 주문과 품절 처리를 실제 PostgreSQL에서 테스트합니다. 담당: API · DB 설계 · 테스트"><meta property="og:image" content="https://kimyoungwook.vercel.app/assets/portfolio-share.png"><meta property="og:url" content="https://kimyoungwook.vercel.app/projects/tableorder-dotnet"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kimyoungwook.vercel.app/projects/tableorder-dotnet"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"></head>
+<body><header class="site-header"><a class="site-name" href="../index.html">김영욱</a><nav aria-label="주 메뉴"><a href="../index.html#work">프로젝트</a><a href="../index.html#log">개발 기록</a><a href="../index.html#career">경력</a><a href="https://github.com/Pinut1" target="_blank" rel="noopener noreferrer">GitHub</a></nav></header>
+<main class="page doc">
+<p class="crumb"><a href="../index.html#work">← 프로젝트 목록</a></p>
+<h1>TableOrder .NET</h1>
+<p class="lead">테이블오더의 주문 API를 C#으로 다시 만든 서버입니다. 동시에 들어온 주문과 품절 처리를 실제 PostgreSQL에서 테스트합니다.</p>
+<p class="meta">2026.12 · 1인 (AI 코딩 도구 + 다른 AI로 교차 검토) · .NET 10 · EF Core · PostgreSQL<br>담당: API · DB 설계 · 테스트</p>
+<p class="actions"><a class="button secondary" href="https://github.com/Pinut1/tableorder-dotnet" target="_blank" rel="noopener noreferrer">GitHub 저장소</a></p>
+<section class="summary"><ul><li>테이블오더와 같은 주문 규칙을 .NET 10, EF Core, PostgreSQL로 구현</li><li>단위 테스트 30개와 실제 PostgreSQL에 붙는 통합 테스트 27개를 GitHub Actions에서 실행</li><li>ASP.NET Core와 EF Core는 이 프로젝트로 처음 다룸</li></ul></section>
+
+
+<section><h2>프로젝트</h2><p>Node.js로 만든 테이블오더의 주문 처리를 C#으로 옮기며 .NET 백엔드를 익힌 프로젝트입니다. 화면 없이 API와 테스트만 있습니다.</p><ul><li>주문: 서버가 DB 가격으로 금액을 다시 계산하고 주문 당시 이름과 단가를 남김</li><li>동시 요청: 같은 주문 키로 여러 번 와도 한 건만 저장</li><li>사장님 기능: 매장별 키로 구분, 주문 상태 변경, 가격과 품절 변경</li><li>요청 제한과 JSON 오류 응답</li></ul></section>
+<section id="contributions"><h2>내가 한 일</h2><p class="note">AI 코딩 도구(Claude Code)와 함께 만들었고 커밋에 공동 작성 표기가 남아 있습니다. Gemini 리뷰 원문은 저장소 docs/review에 있습니다.</p><div class="entry"><h3>품절로 바꾸는 중에 들어온 주문</h3><p>주문할 메뉴 행을 잠근 뒤 품절을 확인합니다. 테스트에서는 사장님의 품절 변경을 커밋 전 상태로 붙잡아 두고, 그 사이 들어온 주문이 기다렸다가 품절 응답을 받는지 확인합니다. <a class="commit" href="https://github.com/Pinut1/tableorder-dotnet/commit/1467f0e05345ccaae92ea156015f2c64d80851e4" target="_blank" rel="noopener noreferrer">커밋 1467f0e</a></p></div><div class="entry"><h3>통합 테스트가 찾은 기본 키 문제</h3><p>메뉴 id가 전체에서 하나뿐이어야 해서 두 매장이 같은 &quot;cola&quot;를 가질 수 없었습니다. 매장마다 메뉴를 만드는 테스트가 실패하면서 알게 되어 매장과 메뉴 id를 묶은 복합 키로 고쳤습니다. <a class="commit" href="https://github.com/Pinut1/tableorder-dotnet/commit/4454e541a1f825ba9f552a2f3c137839dbf39652" target="_blank" rel="noopener noreferrer">커밋 4454e54</a></p></div><div class="entry"><h3>리뷰로 고친 것</h3><p>프록시 뒤에서 모든 손님이 같은 IP로 보여 요청 제한이 함께 걸리던 문제와, 매장을 지우면 주문 기록도 지워지던 설정을 고쳤습니다. <a class="commit" href="https://github.com/Pinut1/tableorder-dotnet/commit/1467f0e05345ccaae92ea156015f2c64d80851e4" target="_blank" rel="noopener noreferrer">커밋 1467f0e</a></p></div></section>
+
+
+
+
+<section><h2>다른 프로젝트</h2><ul class="plain"><li><a href="./table-order.html">한끼식당 테이블오더</a><br>손님이 테이블 QR로 외국어 메뉴를 보고 주문하면 사장님 화면에 한국어로 실시간으로 뜹니다. 품절·가격·번역도 사장님이 직접 관리하는 테이블오더입니다.</li><li><a href="./tft-stats.html">TFT Stats KR</a><br>롤토체스 상위 랭커의 경기를 모아 덱 통계를 보여 주던 웹 서비스입니다. 외부 API를 자주 불러 생긴 문제를 정기 수집으로 바꿔 풀었습니다. 데이터 수집은 2026년 5월 이후 멈춰 있습니다.</li><li><a href="./pokechess.html">포케체스</a><br>6인 팀이 만든 2인 협동 오토배틀러입니다. 저는 코어, Photon 네트워크, 자동 전투, 보드를 맡았습니다.</li><li><a href="./lsmnm-vr.html">LSMnM · VR 안전훈련</a><br>둥그리소프트에서 개발에 참여한 산업 안전교육 VR입니다. 훈련 콘텐츠 3종의 진행과 평가, 화면 문제 수정과 검증을 맡았습니다.</li><li><a href="./bullet-rhapsody.html">동방 · Bullet Rhapsody</a><br>혼자 개발 중인 탄막 로그라이크입니다. 1면 루미아 → 2면 치르노 → 3면 메이링 → 결산까지, 퍽을 골라 빌드를 만들며 데모 전체를 브라우저에서 플레이할 수 있습니다.</li><li><a href="./miniteam.html">미니팀</a><br>5인 팀 미니게임 모음에서 1942 슈팅과 포켓몬 배틀 두 개를 맡았습니다.</li></ul></section>
+</main><footer class="site-footer"><span>김영욱 (Pinut1) · 웹 · 백엔드 · Unity</span><a href="mailto:iosac1111@naver.com">iosac1111@naver.com</a><a href="https://github.com/Pinut1" target="_blank" rel="noopener noreferrer">GitHub</a><a href="../assets/portfolio-summary.pdf" download>Unity 요약 PDF</a></footer><script src="../project.js" defer></script></body></html>

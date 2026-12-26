@@ -17,6 +17,7 @@ h1{font-size:30px;line-height:1.4;letter-spacing:-.02em;margin:24px 0 16px}
 h2{font-size:21px;margin:0 0 16px;letter-spacing:-.01em}
 h3{font-size:17px;margin:0 0 4px}
 h4{font-size:16px;margin:0 0 2px}
+.work-item h4{font-size:17px}
 p{margin:0 0 12px}
 section{padding:36px 0;border-top:1px solid var(--line)}
 .intro{border-top:0;padding-top:8px}
@@ -28,12 +29,23 @@ section{padding:36px 0;border-top:1px solid var(--line)}
 .button:hover{opacity:.88}
 .button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
 .commit{font-family:Consolas,"D2Coding",monospace;font-size:13px;white-space:nowrap}
-.now-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
-.now video{width:100%;border-radius:6px;border:1px solid var(--line);background:#000}
+.lead-demo>a{display:block;margin-bottom:16px}
+.lead-demo img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.side-demo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.side-demo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.side-demo p{margin-bottom:4px}
+.group{font-size:16px;color:var(--muted);margin:0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.small+.group{margin-top:40px}
+.small{margin:16px 0 0;font-size:15px}
+.small li{margin:4px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 20px;align-items:start}
+.shots .wide{grid-column:1/-1}
+.portrait img{max-width:300px}
+.log+details{margin-top:14px}
 .work-item{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
-.work-item:last-child{border-bottom:0}
-.work-item h3 a{color:var(--text);text-decoration:none}
-.work-item h3 a:hover{text-decoration:underline}
+.work-item.no-thumb{grid-template-columns:1fr}
+.work-item h4 a{color:var(--text);text-decoration:none}
+.work-item h4 a:hover{text-decoration:underline}
 .work-item ul{margin:4px 0 10px;padding-left:18px}
 .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--soft)}
 .log{list-style:none;margin:0;padding:0}
@@ -64,7 +76,8 @@ figcaption{margin-top:6px}
 .plain{padding-left:18px}
 @media (max-width:640px){
   h1{font-size:25px}
-  .now-body,.work-item{grid-template-columns:1fr}
+  .work-item{grid-template-columns:1fr}
+  .side-demo{grid-template-columns:96px minmax(0,1fr)}
   .log li{grid-template-columns:86px minmax(0,1fr)}
   .log .tag{display:none}
   .career{grid-template-columns:1fr;gap:2px}

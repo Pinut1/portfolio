@@ -49,15 +49,17 @@ def banner(canvas, doc):
     canvas.drawRightString(553, 23, str(doc.page))
     canvas.restoreState()
 
+# 이 PDF는 Unity 직무용이라 게임·VR 프로젝트만 담는다
+unity = [p for p in config['projects'] if p['group'] == 'unity']
 out = root / 'dist/assets/portfolio-summary.pdf'
 doc = SimpleDocTemplate(str(out), pagesize=(595.28,841.89), rightMargin=42, leftMargin=42, topMargin=38, bottomMargin=48, title='김영욱 - Unity 클라이언트 개발 포트폴리오', author='김영욱')
 story = [para('UNITY CLIENT / APPLICATION SUMMARY', 'kicker'), para('Pinut1\nUnity 클라이언트 개발 포트폴리오','title'), para(config['heroDescription']), Spacer(1,7), link(base,'웹 포트폴리오 전체 보기'),link(config['github'],'GitHub / Pinut1'),*([link('mailto:'+config['email'],'이메일 / '+config['email'])] if config.get('email') else []),Spacer(1,12)]
 img_path = root / 'dist/assets/pokechess-hero-poster.webp'
 story += [Image(str(img_path), width=511, height=287.44), Spacer(1,6), para('포케체스 실제 Unity 테스트 플레이. 테스트 기능으로 유닛을 배치하고 전투 영역만 잘랐습니다.','small'),Spacer(1,9),para('대표 작업과 담당 분야','h2')]
-for project in config['projects']:
+for project in unity:
     story += [para(project['title'],'h3'),para(project['roleSummary'],'small')]
 story += [Spacer(1,7),para('공개 코드의 변경 기록과 문제 해결 사례를 요약했습니다. 전체 구현과 추가 이미지는 각 프로젝트 웹 페이지에서 확인할 수 있습니다.','small')]
-for project in config['projects']:
+for project in unity:
     story += [PageBreak(),para(project['label'],'kicker'),para(project['title'],'title'),para(project['subtitle'],'small')]
     info = f"{project['collaboration']} | {project['platform']}"
     if project.get('period'):info += ' | '+project['period']

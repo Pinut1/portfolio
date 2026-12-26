@@ -2,13 +2,17 @@
 window.portfolio = {
   "brand": "김영욱",
   "github": "https://github.com/Pinut1",
-  "heroDescription": "Unity와 C#으로 게임과 VR 훈련 콘텐츠를 만듭니다.\n재접속 후 결과가 어긋나거나 화면과 계산 좌표가 다른 것처럼, 상태가 맞지 않는 지점을 찾아 고치고 그 과정을 코드와 실행 화면으로 설명합니다.",
+  "heroDescription": "Unity와 C#으로 게임과 VR 훈련 콘텐츠를 만듭니다.\n접속이 끊겼다 돌아온 플레이어의 결과나 방이 모자란 맵처럼 어긋난 곳을 찾아 고친 과정을 코드와 실행 화면으로 정리했습니다.",
   "aboutLead": "플레이 흐름을 구현하고\n어긋난 상태의 원인을 찾습니다.",
   "aboutText": "둥그리소프트에서 산업 안전교육 VR(LSMnM) 개발에 참여해 훈련 진행·평가 UI 연동·시나리오 검증을 맡았습니다. 협동 오토배틀러 포케체스에서는 코어·Photon 네트워크·전투·보드를 담당했고, 동방 탄막 로그라이크는 혼자 개발 중이며 데모 끝까지 브라우저에서 플레이할 수 있습니다. 같은 회사 업무로 세명컴퓨터고등학교의 AI 활용 웹·앱 서비스 개발 강의(19일·114시간)에 보조강사로 일하며 학생들이 AI 코딩 도구로 서비스를 만들고 배포·발표까지 가는 실습을 도왔습니다.",
   "email": "iosac1111@naver.com",
   "projects": [
     {
       "id": "table-order",
+      "cover": {
+        "src": "./assets/tableorder-cover.webp",
+        "alt": "베트남어로 보이는 손님 메뉴 화면"
+      },
       "title": "한끼식당 테이블오더",
       "subtitle": "QR 주문 · 실시간 주방 · 메뉴 운영 + LLM 번역·추천",
       "category": "service",
@@ -21,7 +25,7 @@ window.portfolio = {
         "LLM"
       ],
       "art": "web",
-      "status": "공개 소스 · 운영 중인 데모",
+      "status": "공개 소스 · 공개 데모",
       "period": "2026.12 ~ 진행 중",
       "collaboration": "1인 (AI 코딩 도구 + 다른 AI로 교차 검토)",
       "platform": "Flutter Web · Node.js(Vercel) · Supabase(Postgres·RLS·Realtime)",
@@ -36,7 +40,7 @@ window.portfolio = {
         "LLM으로 영어·베트남어 메뉴 번역과 \"안 매운 걸로 든든하게\" 같은 말로 추천. AI 번역은 사장님이 확인해야 손님에게 나감",
         "단계마다 다른 AI(Gemini)에게 설계·코드 검토를 맡겨 보안 문제를 찾아 고침. 검토 원문은 저장소에 공개"
       ],
-      "description": "식당 테이블오더·주문 관리 같은 매장용 서비스를 생각하며 만든 데모입니다. 손님 화면은 한국어·영어·베트남어로 보이고, 주방에는 항상 한국어로 보입니다. 손님은 로그인 없이 QR로 주문하고, 사장님은 데모 계정으로 바로 들어가 주문과 메뉴를 관리할 수 있습니다.",
+      "description": "식당에서 쓰는 상황을 생각하며 만든 공개 데모입니다. 실제 매장에 납품한 서비스는 아닙니다. 손님 화면은 한국어·영어·베트남어로 보이고, 주방에는 항상 한국어로 보입니다. 손님은 로그인 없이 QR로 주문하고, 사장님은 데모 계정으로 바로 들어가 주문과 메뉴를 관리할 수 있습니다.",
       "features": [
         "손님: 테이블 QR(?table=N), 다국어 메뉴, AI 메뉴 추천, 장바구니·주문, 내 주문 상태 확인",
         "사장님: 접수 → 조리 중 → 완료 칸반(실시간), 오늘 매출·인기 메뉴, 테이블 QR 출력",
@@ -64,6 +68,11 @@ window.portfolio = {
           "title": "LLM이 틀리거나 느려도 주문은 계속",
           "detail": "서버는 LLM 답에서 메뉴·판매 중인 항목만 남깁니다. 답이 15초 안에 안 오면 키워드 추천과 기본 번역으로 내려갑니다. 메뉴 설명에 넣은 지시문(프롬프트 인젝션)도 데이터로만 다룹니다.",
           "url": "https://github.com/Pinut1/table-order/commit/7e8e398927086e9f97596cdf4d1a8ec9fab18675"
+        },
+        {
+          "title": "AI가 빈 답을 주던 문제",
+          "detail": "비용을 막으려고 출력 길이에 상한을 걸자 영어 번역이 빈 답으로 왔습니다. 모델이 답하기 전에 생각하는 데 상한을 다 쓴 것이 원인이었습니다. 생각 과정을 끄자 번역이 돌아왔고 걸리는 시간도 6초에서 3초로 줄었습니다.",
+          "url": "https://github.com/Pinut1/table-order/commit/5b0e7ed56e70fd4029e67c3eabf5016942a370fe"
         }
       ],
       "caseStudy": {
@@ -76,6 +85,13 @@ window.portfolio = {
       "media": [
         {
           "type": "image",
+          "src": "./assets/tableorder-both.webp",
+          "alt": "왼쪽은 손님이 보는 베트남어 메뉴, 오른쪽은 주문이 한국어로 뜨는 사장님 화면",
+          "caption": "왼쪽은 손님이 보는 베트남어 메뉴, 오른쪽은 들어온 주문이 한국어로 뜨는 사장님 화면입니다.",
+          "wide": true
+        },
+        {
+          "type": "image",
           "src": "./assets/tableorder-menu-admin.webp",
           "alt": "사장님 메뉴 관리 화면. 메뉴마다 품절 스위치, 수정 버튼, 영어·베트남어 번역 상태와 AI 번역 초안 버튼이 있습니다.",
           "caption": "메뉴 관리 — 품절·가격·설명 수정, 언어별 번역 상태와 AI 번역 초안."
@@ -83,22 +99,140 @@ window.portfolio = {
         {
           "type": "image",
           "src": "./assets/tableorder-owner.webp",
-          "alt": "사장님 칸반. 5번 테이블 김치찌개 주문이 조리 중 칸에 있습니다. 위에는 오늘 주문·매출이 보입니다.",
+          "alt": "사장님 화면. 접수 2건, 조리 중 2건, 완료 1건이 칸별로 나뉘어 있고 위에는 오늘 주문 수와 매출, 많이 팔린 메뉴가 보입니다.",
           "caption": "사장님 화면. 손님 주문이 실시간으로 들어오면 접수 → 조리 중 → 완료로 넘깁니다. 주방에는 항상 한국어 메뉴명."
         },
         {
           "type": "image",
           "src": "./assets/tableorder-guest-vi.webp",
           "alt": "베트남어 손님 화면. 아래에 내 주문 #0995 조리 중(Đang nấu)이 보입니다.",
-          "caption": "손님 화면(베트남어). QR로 들어와 주문하면 아래 \"내 주문\"의 진행 상태가 바뀝니다."
+          "caption": "손님 화면(베트남어). QR로 들어와 주문하면 아래 \"내 주문\"의 진행 상태가 바뀝니다.",
+          "portrait": true
         },
         {
           "type": "image",
           "src": "./assets/tableorder-soldout.webp",
           "alt": "영어 손님 화면에서 김치찌개 카드가 흐려지고 Sold out 배지가 붙어 있습니다.",
-          "caption": "사장님이 품절을 켜면 손님 화면에 새로고침 없이 \"Sold out\"이 뜨고 담기가 막힙니다."
+          "caption": "사장님이 품절을 켜면 손님 화면에 새로고침 없이 \"Sold out\"이 뜨고 담기가 막힙니다.",
+          "portrait": true
         }
-      ]
+      ],
+      "tryIt": [
+        "라이브 데모에서 아래쪽 \"사장님 화면\"을 열고 \"체험 사장님으로 로그인\"을 누릅니다.",
+        "\"테이블 QR\"을 휴대폰으로 찍거나 손님 화면에서 메뉴를 담아 주문합니다.",
+        "사장님 화면에 주문이 뜨면 \"조리 시작\"을 눌러 보세요. 손님 화면의 상태가 바뀝니다."
+      ],
+      "group": "web"
+    },
+    {
+      "id": "tableorder-dotnet",
+      "title": "TableOrder .NET",
+      "subtitle": "C# 주문 API",
+      "category": "service",
+      "label": "ORDER API",
+      "year": "2026",
+      "tags": [
+        "C#",
+        "ASP.NET Core",
+        "PostgreSQL",
+        "xUnit"
+      ],
+      "art": "web",
+      "status": "공개 소스",
+      "period": "2026.12",
+      "collaboration": "1인 (AI 코딩 도구 + 다른 AI로 교차 검토)",
+      "platform": ".NET 10 · EF Core · PostgreSQL",
+      "summary": "테이블오더의 주문 API를 C#으로 다시 만든 서버입니다. 동시에 들어온 주문과 품절 처리를 실제 PostgreSQL에서 테스트합니다.",
+      "outcome": "테스트 57개가 GitHub Actions에서 통과합니다.",
+      "roleSummary": "API · DB 설계 · 테스트",
+      "url": "https://github.com/Pinut1/tableorder-dotnet",
+      "tldr": [
+        "테이블오더와 같은 주문 규칙을 .NET 10, EF Core, PostgreSQL로 구현",
+        "단위 테스트 30개와 실제 PostgreSQL에 붙는 통합 테스트 27개를 GitHub Actions에서 실행",
+        "ASP.NET Core와 EF Core는 이 프로젝트로 처음 다룸"
+      ],
+      "description": "Node.js로 만든 테이블오더의 주문 처리를 C#으로 옮기며 .NET 백엔드를 익힌 프로젝트입니다. 화면 없이 API와 테스트만 있습니다.",
+      "features": [
+        "주문: 서버가 DB 가격으로 금액을 다시 계산하고 주문 당시 이름과 단가를 남김",
+        "동시 요청: 같은 주문 키로 여러 번 와도 한 건만 저장",
+        "사장님 기능: 매장별 키로 구분, 주문 상태 변경, 가격과 품절 변경",
+        "요청 제한과 JSON 오류 응답"
+      ],
+      "evidenceNote": "AI 코딩 도구(Claude Code)와 함께 만들었고 커밋에 공동 작성 표기가 남아 있습니다. Gemini 리뷰 원문은 저장소 docs/review에 있습니다.",
+      "contributions": [
+        {
+          "title": "품절로 바꾸는 중에 들어온 주문",
+          "detail": "주문할 메뉴 행을 잠근 뒤 품절을 확인합니다. 테스트에서는 사장님의 품절 변경을 커밋 전 상태로 붙잡아 두고, 그 사이 들어온 주문이 기다렸다가 품절 응답을 받는지 확인합니다.",
+          "url": "https://github.com/Pinut1/tableorder-dotnet/commit/1467f0e05345ccaae92ea156015f2c64d80851e4"
+        },
+        {
+          "title": "통합 테스트가 찾은 기본 키 문제",
+          "detail": "메뉴 id가 전체에서 하나뿐이어야 해서 두 매장이 같은 \"cola\"를 가질 수 없었습니다. 매장마다 메뉴를 만드는 테스트가 실패하면서 알게 되어 매장과 메뉴 id를 묶은 복합 키로 고쳤습니다.",
+          "url": "https://github.com/Pinut1/tableorder-dotnet/commit/4454e541a1f825ba9f552a2f3c137839dbf39652"
+        },
+        {
+          "title": "리뷰로 고친 것",
+          "detail": "프록시 뒤에서 모든 손님이 같은 IP로 보여 요청 제한이 함께 걸리던 문제와, 매장을 지우면 주문 기록도 지워지던 설정을 고쳤습니다.",
+          "url": "https://github.com/Pinut1/tableorder-dotnet/commit/1467f0e05345ccaae92ea156015f2c64d80851e4"
+        }
+      ],
+      "media": [],
+      "group": "web"
+    },
+    {
+      "id": "tft-stats",
+      "title": "TFT Stats KR",
+      "subtitle": "게임 전적·통계 웹",
+      "category": "service",
+      "label": "GAME STATS",
+      "year": "2026",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "GitHub Actions"
+      ],
+      "art": "web",
+      "status": "공개 소스 · 데이터 수집 중단",
+      "period": "2026.04 ~ 2026.05",
+      "collaboration": "1인",
+      "platform": "Next.js · Supabase(PostgreSQL) · GitHub Actions",
+      "summary": "롤토체스 상위 랭커의 경기를 모아 덱 통계를 보여 주던 웹 서비스입니다. 외부 API를 자주 불러 생긴 문제를 정기 수집으로 바꿔 풀었습니다. 데이터 수집은 2026년 5월 이후 멈춰 있습니다.",
+      "outcome": "2시간마다 수집해 저장하고 웹은 저장된 결과만 읽게 했습니다.",
+      "roleSummary": "기획 · 웹 화면 · 데이터 수집 · DB",
+      "url": "https://github.com/Pinut1/tft-stats",
+      "tldr": [
+        "Riot API로 상위 랭커 경기를 모아 PostgreSQL에 저장",
+        "GitHub Actions로 2시간마다 자동 수집(2026.04.29 ~ 05.22)",
+        "지금은 수집이 멈춰 있어 라이브 링크 대신 코드를 공개"
+      ],
+      "description": "전적 검색과 덱 통계를 보여 주는 웹 서비스입니다. 외부 데이터를 언제, 얼마나 가져올지 정하는 일이 가장 어려웠습니다.",
+      "features": [
+        "소환사 전적 검색과 경기 상세",
+        "상위 랭커 경기로 만든 덱·유닛 통계",
+        "2시간마다 자동 수집",
+        "모바일 화면 대응"
+      ],
+      "evidenceNote": "라이브 사이트는 데이터 수집이 멈춰 전적 검색과 통계가 동작하지 않습니다. 해결 과정은 공개 커밋에서 볼 수 있습니다.",
+      "contributions": [
+        {
+          "title": "페이지가 열릴 때마다 API를 부르지 않게",
+          "detail": "방문할 때마다 Riot API를 불러 할당량이 금방 바닥났습니다. 수집과 화면을 나눠 GitHub Actions가 2시간마다 모아 DB에 저장하고 웹은 저장된 결과만 읽게 했습니다.",
+          "url": "https://github.com/Pinut1/tft-stats/commit/1173ef6"
+        },
+        {
+          "title": "빌드할 때 새던 API 호출",
+          "detail": "배포를 위해 빌드하는 동안에도 API를 불러 할당량을 쓰고 있었습니다. 빌드 중에는 부르지 않게 하고 요청 한도(429) 응답도 처리했습니다.",
+          "url": "https://github.com/Pinut1/tft-stats/commit/f5bd062"
+        },
+        {
+          "title": "서비스 키가 브라우저로 나가지 않게",
+          "detail": "DB 서비스 키를 쓰는 코드를 서버 전용으로 표시해 브라우저 파일에 섞이면 빌드가 실패하게 했습니다.",
+          "url": "https://github.com/Pinut1/tft-stats/commit/c927e0c"
+        }
+      ],
+      "media": [],
+      "group": "web"
     },
     {
       "id": "pokechess",
@@ -354,7 +488,8 @@ window.portfolio = {
         "6인 팀에서 코어·Photon 네트워크·자동 전투·보드를 맡은 프로그래머 2명 중 1명입니다.",
         "가장 어려웠던 문제: 전투 중 끊긴 플레이어가 돌아왔을 때 결과와 보상이 어긋나는 것. Room 속성에 확정 결과를 남겨 같은 라운드로 복귀시키고 XP 중복 지급을 막았습니다.",
         "Android 실기기와 PC 에디터가 같은 Photon 방에서 함께 플레이되는 것까지 확인했습니다."
-      ]
+      ],
+      "group": "unity"
     },
     {
       "id": "lsmnm-vr",
@@ -377,17 +512,21 @@ window.portfolio = {
         "평가 결과·재학습 UI 연동",
         "수령 자료 적용과 시나리오 진행 검증"
       ],
-      "roleSummary": "개발 실무 참여 · 기능 보완 · UI 연동 · 검증",
+      "roleSummary": "훈련 진행 · 평가 UI · VR 화면 문제 수정 · 검증과 빌드",
       "sourceVisibility": "private",
       "evidenceNote": "회사 프로젝트라 소스 대신 맡은 업무와 일부 화면을 소개합니다.",
       "contributions": [
         {
-          "title": "훈련 진행과 UI 연동",
-          "detail": "훈련 단계의 진행 흐름을 손보고 수행 결과에 따른 평가 표시가 재학습 동작으로 이어지게 했습니다."
+          "title": "훈련 진행과 평가 화면",
+          "detail": "시나리오 문서와 구현을 비교해 훈련 콘텐츠 3종의 단계와 진행 조건을 정리했습니다. 필수 보호구를 모두 착용해야 현장에 들어가고, 사고 재현과 원인 학습, 재실습, 결과 화면이 끊기지 않게 이었습니다."
         },
         {
-          "title": "자료 반영과 실행 검증",
-          "detail": "수령한 UI·학습 자료를 적용했고 시나리오에 따른 진행과 공용 기능 변경의 영향을 점검했습니다."
+          "title": "끝까지 자동으로 진행하는 검사",
+          "detail": "매번 손으로 끝까지 해 보기 어려워 정상 진행 순서를 자동으로 입력해 결과 화면까지 가는 검사를 만들었습니다. 16단계 콘텐츠를 약 9분 41초 동안 오류 없이 마쳤고, EditMode 테스트 223개도 통과했습니다."
+        },
+        {
+          "title": "VR에서만 보이는 문제 수정",
+          "detail": "긴 자막이 단어 중간에서 끊기던 문제, 안내 패널 뒤 물체가 입력을 가로채던 문제, 고개를 돌리면 화면 효과의 외곽선이 보이던 문제를 고쳤습니다."
         }
       ],
       "media": [
@@ -408,7 +547,7 @@ window.portfolio = {
       "url": "",
       "platform": "PC VR",
       "collaboration": "둥그리소프트 재직 · 개발 실무 참여",
-      "summary": "둥그리소프트에서 참여한 산업 안전교육 VR입니다. 훈련 단계 진행과 평가·재학습 화면을 맡았습니다.",
+      "summary": "둥그리소프트에서 개발에 참여한 산업 안전교육 VR입니다. 훈련 콘텐츠 3종의 진행과 평가, 화면 문제 수정과 검증을 맡았습니다.",
       "outcome": "훈련 결과 표시를 재학습 동작과 잇고 시나리오 진행을 점검했습니다.",
       "implementationOverview": {
         "title": "맡은 업무 흐름",
@@ -432,9 +571,10 @@ window.portfolio = {
       "period": "2026.08부터 약 3개월",
       "tldr": [
         "둥그리소프트 정규직으로 약 3개월간 산업 안전교육 VR(Unity·OpenXR·PC VR) 개발에 참여했습니다.",
-        "훈련 단계 진행, 수행 결과에 따른 평가 표시와 재학습 UI 연결을 맡았습니다.",
-        "공용 기능을 바꿨을 때 다른 훈련 시나리오가 깨지지 않는지 직접 실행해 확인했습니다."
-      ]
+        "훈련 콘텐츠 3종의 단계 진행, 평가와 재학습 화면을 맡았습니다.",
+        "코드와 씬은 Codex, Claude와 함께 고쳤고, 바뀐 내용과 실행 화면을 확인한 파일만 커밋했습니다."
+      ],
+      "group": "unity"
     },
     {
       "id": "bullet-rhapsody",
@@ -684,7 +824,8 @@ window.portfolio = {
         "보스를 잡아도 다음 면으로 못 넘어가던 버그를 찾아 고쳤습니다. 원인은 사망 처리의 isDead 가드와 보스 위에서 돌던 컷신 코루틴이었고, 1면→2면→결산 자동 점검으로 검증했습니다.",
         "코드는 AI 코딩 도구와 함께 썼습니다. 무엇을 만들지 정하고, 돌려 보며 확인하고, 이상하면 원인을 좁혀 다시 고치는 식으로 진행했습니다."
       ],
-      "playUrl": "./play/touhou/"
+      "playUrl": "./play/touhou/",
+      "group": "unity"
     },
     {
       "id": "miniteam",
@@ -793,20 +934,29 @@ window.portfolio = {
         "5인 팀에서 1942 슈팅과 포켓몬 배틀, 두 미니게임을 처음부터 끝까지 맡았습니다.",
         "플레이 → 컷신 → 결과 화면으로 넘어가는 순간을 다듬었습니다. 보스 처치 후 컷신에 들어갈 때 입력·물리 속도·위치를 함께 정리해 캐릭터가 미끄러지는 일을 막았습니다.",
         "이 프로젝트의 본인 커밋 대부분에는 Claude AI 공동 작성 표기가 있습니다."
-      ]
+      ],
+      "group": "unity",
+      "small": true
     }
   ],
-  "headline": "Unity와 Flutter로 게임부터 매장 서비스까지 끝까지 만드는 김영욱입니다.",
+  "headline": "웹 서비스와 게임을 만들어 공개하는 김영욱입니다.",
   "intro": [
-    "둥그리소프트에서 3개월 동안 산업 안전교육 VR을 만들었고, 지금은 Flutter 테이블오더와 탄막 로그라이크를 만들고 있습니다. 6인 팀 오토배틀러에서는 Photon 네트워크와 전투, 보드를 맡았습니다.",
-    "코드는 AI 코딩 도구와 함께 씁니다. 저는 무엇을 만들지 정하고, 직접 돌려 보면서 맞는지 확인하고, 이상하면 한 번 더 생각합니다. 한 문제에 빠지면 밥도 거르는 편입니다.",
-    "팀 프로젝트를 하면서 제일 어려웠던 건 코드보다 팀원들과 맞춰 가는 일이었습니다."
+    "웹 서비스와 서버, Unity 게임을 만듭니다. 둥그리소프트에서 3개월 동안 산업 안전교육 VR을 개발했고, 같은 회사 업무로 고등학생 대상 AI 활용 웹·앱 개발 강의에 보조강사로 참여했습니다.",
+    "코드는 AI 코딩 도구와 함께 씁니다. 저는 무엇을 만들지 정하고, 직접 돌려 보면서 맞는지 확인하고, 이상하면 한 번 더 생각합니다. 한 문제에 빠지면 밥도 거르는 편입니다."
   ],
-  "now": {
-    "project": "bullet-rhapsody",
-    "text": "혼자 만들고 있는 탄막 로그라이크입니다. 매번 다른 던전에서 퍽을 골라 빌드를 만들며 보스를 잡는 구조이고, 1면 루미아, 2면 치르노, 3면 메이링을 거쳐 결산까지 플레이할 수 있습니다. 다음 목표는 홍마관의 나머지 보스입니다."
-  },
   "timeline": [
+    [
+      "2026.12.22",
+      ".NET API",
+      "코드 리뷰를 반영하고 품절과 주문이 겹치는 상황까지 테스트 57개로 확인",
+      "https://github.com/Pinut1/tableorder-dotnet/commit/1467f0e05345ccaae92ea156015f2c64d80851e4"
+    ],
+    [
+      "2026.12.21",
+      ".NET API",
+      "테이블오더 주문 API를 C#으로 다시 만들기 시작",
+      "https://github.com/Pinut1/tableorder-dotnet/commit/f3de2dd4c2a0d265fe86072bb4a0ad52f09ad234"
+    ],
     [
       "2026.12.19",
       "테이블오더",
@@ -904,6 +1054,12 @@ window.portfolio = {
       "https://github.com/Pinut1/MiniTeam_/commit/896e02cb705dd0cc4a37677f6c8beae83515ead8"
     ],
     [
+      "2026.04.29",
+      "TFT Stats",
+      "외부 API 수집을 화면과 나누고 2시간마다 자동 실행",
+      "https://github.com/Pinut1/tft-stats/commit/1173ef6"
+    ],
+    [
       "2026.04.03",
       "동방",
       "보스 등장 대화 시스템 (스탠딩 + 타자기 연출)",
@@ -956,5 +1112,48 @@ window.portfolio = {
       "명지전문대학",
       "컴퓨터공학과 졸업"
     ]
+  ],
+  "featured": {
+    "main": {
+      "project": "table-order",
+      "image": "./assets/tableorder-both.webp",
+      "alt": "왼쪽은 손님이 보는 베트남어 메뉴, 오른쪽은 주문이 한국어로 뜨는 사장님 화면",
+      "text": "외국인 손님이 QR로 자기 언어 메뉴를 보고 주문하면 사장님 화면에 한국어로 바로 뜹니다. AI가 메뉴를 번역하고 추천합니다. 로그인할 계정은 필요 없습니다. 사장님 화면에서 \"체험 사장님으로 로그인\"을 누르면 됩니다."
+    },
+    "side": {
+      "project": "bullet-rhapsody",
+      "text": "혼자 만드는 탄막 로그라이크. 설치 없이 1면부터 3면 보스와 결산까지 할 수 있습니다."
+    }
+  },
+  "howIWork": [
+    [
+      "만들 때",
+      "무엇을 만들고 어떤 문제를 막을지 정한 다음 Claude Code, Codex와 함께 코드를 씁니다. AI와 함께 쓴 커밋에는 공동 작성 표기를 남깁니다."
+    ],
+    [
+      "확인할 때",
+      "고칠 때마다 자동 테스트를 돌립니다. 테이블오더는 테스트 108개와 실제 DB 점검 43개, .NET 주문 API는 테스트 57개입니다. 코드를 쓰지 않은 다른 AI에게도 검토를 맡기고, 지적이 맞는지 코드에서 확인한 뒤 고칩니다."
+    ],
+    [
+      "찾아 고친 것",
+      "테이블오더에서 손님의 주문 조회용 비밀값이 사장님 실시간 화면으로도 전달되던 문제를 이 검토로 찾아 고쳤습니다. AI 번역이 빈 답으로 오던 문제는 모델이 출력 한도를 생각하는 데 다 쓴 것이 원인이었고, 생각 과정을 끄자 6초 걸리던 번역이 3초로 줄었습니다."
+    ]
+  ],
+  "more": [
+    {
+      "group": "web",
+      "title": "하루한칸",
+      "text": "하루 한 줄을 남기는 기록 웹 앱. 강의 실습 예시로 만들었습니다.",
+      "links": [
+        [
+          "써 보기",
+          "https://my-ochre-gamma.vercel.app"
+        ],
+        [
+          "GitHub",
+          "https://github.com/Pinut1/haru-one-line"
+        ]
+      ]
+    }
   ]
 };
