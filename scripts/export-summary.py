@@ -51,13 +51,15 @@ def banner(canvas, doc):
     canvas.restoreState()
 
 # 웹용과 Unity용을 따로 만든다. 각 PDF에는 그쪽 프로젝트만 담는다
-def export(track, filename, kicker, title, lead, footer, cover, cover_height, caption):
+def export(track, filename, kicker, title, lead, footer, cover, cover_width, caption):
     projects = [p for p in config['projects'] if p['group'] == config['tracks'][track]['group']]
     out = root / 'dist/assets' / filename
     doc = SimpleDocTemplate(str(out), pagesize=(595.28,841.89), rightMargin=42, leftMargin=42, topMargin=38, bottomMargin=48, title=f'김영욱 - {title}', author='김영욱')
     doc.footer_text = f'김영욱 (Pinut1) / {footer}'
     story = [para(kicker, 'kicker'), para('김영욱\n'+title,'title'), para(lead), Spacer(1,7), link(f'{base}/{track}','웹에서 보기'),link(config['github'],'GitHub / Pinut1'),link('mailto:'+config['email'],'이메일 / '+config['email']),Spacer(1,12)]
-    story += [Image(str(root / 'dist/assets' / cover), width=511, height=cover_height), Spacer(1,6), para(caption,'small'),Spacer(1,9),para('대표 작업과 담당 분야','h2')]
+    with PILImage.open(root / 'dist/assets' / cover) as im:
+        cover_height = cover_width * im.height / im.width
+    story += [Image(str(root / 'dist/assets' / cover), width=cover_width, height=cover_height, hAlign='LEFT'), Spacer(1,6), para(caption,'small'),Spacer(1,9),para('대표 작업과 담당 분야','h2')]
     for project in projects:
         story += [para(project['title'],'h3'),para(project['roleSummary'],'small')]
     story += [Spacer(1,7),para('공개 코드의 변경 기록과 문제 해결 사례를 요약했습니다. 전체 구현과 추가 이미지는 각 프로젝트 웹 페이지에서 확인할 수 있습니다.','small')]
@@ -91,10 +93,8 @@ def export(track, filename, kicker, title, lead, footer, cover, cover_height, ca
     print(f'Created {out}')
 
 export('game', 'portfolio-summary.pdf', 'UNITY CLIENT / APPLICATION SUMMARY', 'Unity 클라이언트 개발 포트폴리오', config['heroDescription'], 'Unity 클라이언트 포트폴리오',
-       'pokechess-hero-poster.webp', 287.44, '포케체스 실제 Unity 테스트 플레이. 테스트 기능으로 유닛을 배치하고 전투 영역만 잘랐습니다.')
-with PILImage.open(root / 'dist/assets/tableorder-both.webp') as im:
-    height = 511 * im.height / im.width
+       'pokechess-hero-poster.webp', 440, '포케체스 실제 Unity 테스트 플레이. 테스트 기능으로 유닛을 배치하고 전투 영역만 잘랐습니다.')
 export('web', 'portfolio-web.pdf', 'WEB · BACKEND / APPLICATION SUMMARY', '웹 · 백엔드 개발 포트폴리오', '\n'.join(config['tracks']['web']['intro']), '웹 · 백엔드 포트폴리오',
-       'tableorder-both.webp', height, config['featured']['main']['alt'])
+       'tableorder-both.webp', 511, config['featured']['main']['alt'])
 fingerprint=hashlib.sha256((root/'dist/portfolio.config.js').read_bytes()).hexdigest()
 (root/'dist/assets/portfolio-summary.source.sha256').write_text(fingerprint+'\n',encoding='ascii')
