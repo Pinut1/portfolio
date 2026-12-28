@@ -125,6 +125,105 @@ window.portfolio = {
       "group": "web"
     },
     {
+      "id": "hankki-web",
+      "cover": {
+        "src": "./assets/hankki-cover.webp",
+        "alt": "한끼식당 홈페이지 첫 화면"
+      },
+      "title": "한끼식당 홈페이지",
+      "subtitle": "식당 홈페이지 · 사장님 관리 화면",
+      "category": "service",
+      "label": "RESTAURANT SITE",
+      "year": "2026",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Supabase"
+      ],
+      "art": "web",
+      "status": "공개 소스 · 공개 데모",
+      "period": "2026.12",
+      "collaboration": "1인 (AI 코딩 도구 + 다른 AI로 교차 검토)",
+      "platform": "Next.js 16 · React 19 · Supabase(PostgreSQL) · Vercel",
+      "summary": "식당 홈페이지와, 사장님이 소식과 메뉴를 직접 고치는 관리 화면입니다. 테이블오더와 메뉴 데이터를 같이 써서 한 번 품절로 바꾸면 양쪽에 반영됩니다.",
+      "outcome": "사장님이 소식을 공개하거나 품절을 바꾸면 홈페이지에 바로 보입니다.",
+      "roleSummary": "홈페이지 · 관리 화면 · DB 권한 · 테스트 · 배포",
+      "url": "https://github.com/Pinut1/hankki-web",
+      "liveUrl": "https://kimyoungwook-hankki.vercel.app",
+      "tldr": [
+        "손님은 메뉴와 소식을 한국어나 영어로 보고, 사장님은 미리 보며 소식을 쓰고 공개하거나 내림",
+        "화면은 캐시해 빠르게 보여 주고, 저장하면 바뀐 부분의 캐시만 버려 바로 반영",
+        "두 창에서 같은 글을 고치면 나중 저장이 먼저 저장한 글을 덮어쓰지 않음",
+        "단위 테스트 49개와 브라우저 테스트 24개를 GitHub Actions에서 실행"
+      ],
+      "description": "가상의 식당으로 만든 공개 데모이고 실제로 영업하는 곳은 아닙니다. 메뉴를 따로 복사하지 않고 테이블오더 서버의 것을 그대로 읽고 씁니다. 체험 로그인으로 관리 화면을 써 볼 수 있고, 바꾼 내용은 매일 새벽 처음 상태로 돌아갑니다.",
+      "features": [
+        "홈페이지: 소개, 메뉴(종류·맵지 않은 것·채식), 소식. 한국어와 영어, 다크 모드, 휴대폰 화면",
+        "소식 관리: 미리보기, 작성 중과 공개, 영어 글. 로그인이 끝나거나 인터넷이 끊겨도 쓰던 내용이 남음",
+        "메뉴 관리: 가격과 품절. 바꾼 값만 저장해서 테이블오더에서 고친 가격을 되돌리지 않음"
+      ],
+      "evidenceNote": "AI 코딩 도구(Claude Code)로 만들고 Gemini에게 검토를 맡겼습니다. 배포한 뒤 저장, 동시 수정, 권한, 캐시 코드를 다시 읽으며 정리했습니다. 커밋에 공동 작성 표기가 있고 검토 기록은 저장소 docs/review에 있습니다.",
+      "contributions": [
+        {
+          "title": "저장하면 바로 바뀌는 홈페이지",
+          "detail": "소식과 메뉴 캐시에 서로 다른 이름표를 붙였습니다. 소식을 고치면 소식 캐시만 버리고 메뉴 캐시는 그대로 씁니다. 테이블오더 서버가 잠깐 멈춰도 만들어 둔 메뉴 화면이 보입니다. 다만 저장한 직후에 서버가 멈추면 보여 줄 옛 화면이 없어 오류 화면이 나옵니다.",
+          "url": "https://github.com/Pinut1/hankki-web/commit/a1b2a21c752cc4e5870b06e13c5fdcf3a47c45b5"
+        },
+        {
+          "title": "DB가 한 번 더 막는 권한",
+          "detail": "손님은 공개된 글만 읽고 사장님은 자기 매장 글만 고칠 수 있게 PostgreSQL RLS 규칙을 두었습니다. 웹 코드에서 조건을 빠뜨려도 작성 중인 글은 손님에게 나가지 않습니다. 배포한 DB에 조건 없이 직접 물어봐서 공개된 글만 나오는 것을 확인했습니다.",
+          "url": "https://github.com/Pinut1/hankki-web/commit/a1b2a21c752cc4e5870b06e13c5fdcf3a47c45b5"
+        },
+        {
+          "title": "검토로 찾은 서버 오류",
+          "detail": "Gemini 검토에서 /admin2처럼 없는 주소로 들어가면 404가 아니라 500 오류가 난다는 것을 찾았습니다. 먼저 실패하는 테스트로 재현한 뒤 고쳤습니다.",
+          "url": "https://github.com/Pinut1/hankki-web/commit/1df8eb63ac1439f96ac13b98869cbd632eb04c27"
+        }
+      ],
+      "caseStudy": {
+        "title": "두 창에서 같은 글을 고치면",
+        "problem": "사장님이 PC와 휴대폰에서 같은 글을 열어 두고 차례로 저장하면, 나중 저장이 먼저 저장한 내용을 지울 수 있습니다.",
+        "approach": "글마다 버전 번호를 두고, 글을 열 때 읽은 번호와 같을 때만 고치게 했습니다. 번호 확인과 저장을 요청 하나로 처리해 그 사이에 다른 저장이 끼어들지 못합니다.",
+        "result": "배포한 DB에서 같은 버전으로 동시에 저장해 한쪽만 성공하는 것을 확인했습니다. 막힌 쪽에는 덮어쓰지 않았다고 알리고 쓰던 내용은 화면에 남겨 둡니다.",
+        "url": "https://github.com/Pinut1/hankki-web/commit/a1b2a21c752cc4e5870b06e13c5fdcf3a47c45b5"
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "./assets/hankki-home.webp",
+          "alt": "한끼식당 홈페이지 첫 화면. 소개 문장 아래에 메뉴 보기와 QR 주문 해 보기 버튼, 오늘의 식사가 있습니다.",
+          "caption": "손님이 보는 홈페이지. 메뉴는 테이블오더와 같은 데이터입니다.",
+          "wide": true
+        },
+        {
+          "type": "image",
+          "src": "./assets/hankki-editor.webp",
+          "alt": "사장님이 소식을 쓰는 화면. 왼쪽에서 제목과 내용을 쓰면 오른쪽에 미리보기가 나옵니다.",
+          "caption": "소식 쓰기. 오른쪽에 손님에게 보일 모습이 바로 나옵니다."
+        },
+        {
+          "type": "image",
+          "src": "./assets/hankki-menu-admin.webp",
+          "alt": "메뉴마다 가격 칸과 품절 표시, 저장 버튼이 있는 관리 화면",
+          "caption": "메뉴 관리. 여기서 바꾼 가격과 품절은 테이블오더에도 반영됩니다."
+        },
+        {
+          "type": "image",
+          "src": "./assets/hankki-guest-en.webp",
+          "alt": "휴대폰 크기의 영어 메뉴 화면",
+          "caption": "휴대폰에서 본 영어 메뉴.",
+          "portrait": true
+        }
+      ],
+      "tryIt": [
+        "관리 화면(/admin/login)에서 \"체험 로그인\"을 누릅니다.",
+        "\"새 소식 쓰기\"로 글을 써서 공개하거나 메뉴에서 품절을 켭니다.",
+        "홈페이지를 새로고침하면 바뀐 내용이 보입니다."
+      ],
+      "group": "web"
+    },
+    {
       "id": "tableorder-dotnet",
       "title": "TableOrder .NET",
       "subtitle": "C# 주문 API",
@@ -945,6 +1044,12 @@ window.portfolio = {
     "코드는 AI 코딩 도구와 함께 씁니다. 저는 무엇을 만들지 정하고, 직접 돌려 보면서 맞는지 확인해 갑니다. 한 문제에 빠지면 밥도 거르는 편입니다."
   ],
   "timeline": [
+    [
+      "2026.12.27",
+      "홈페이지",
+      "식당 홈페이지와 사장님 관리 화면 첫 배포. 테이블오더와 메뉴 데이터 공유",
+      "https://kimyoungwook-hankki.vercel.app"
+    ],
     [
       "2026.12.22",
       ".NET API",
