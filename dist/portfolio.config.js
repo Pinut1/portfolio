@@ -224,6 +224,61 @@ window.portfolio = {
       "group": "web"
     },
     {
+      "id": "tableorder-nest",
+      "title": "TableOrder Nest",
+      "subtitle": "로그인과 권한이 있는 주문 API",
+      "category": "service",
+      "label": "AUTH & ORDER API",
+      "year": "2026",
+      "tags": [
+        "NestJS",
+        "Prisma",
+        "PostgreSQL",
+        "JWT"
+      ],
+      "art": "web",
+      "status": "공개 소스",
+      "period": "2026.12",
+      "collaboration": "1인 (AI 코딩 도구 + 다른 AI로 교차 검토)",
+      "platform": "NestJS 12 · Prisma 7 · PostgreSQL",
+      "summary": "테이블오더의 주문 API를 NestJS로 다시 만들고, 직원 로그인과 권한을 JWT로 직접 구현한 서버입니다.",
+      "outcome": "테스트 31개가 GitHub Actions에서 통과합니다.",
+      "roleSummary": "API · 로그인과 권한 · DB 설계 · 테스트",
+      "url": "https://github.com/Pinut1/tableorder-nest",
+      "tldr": [
+        "외부 서비스에 맡겼던 로그인을 JWT로 직접 구현하고 사장님과 직원의 권한을 나눔",
+        "단위 테스트 5개와 실제 PostgreSQL에 붙는 테스트 26개를 GitHub Actions에서 실행",
+        "NestJS와 Prisma는 이 프로젝트로 처음 다룸"
+      ],
+      "description": "테이블오더는 로그인을 Supabase에 맡겼습니다. 이 프로젝트에서는 주문 규칙을 NestJS와 Prisma로 옮기면서 로그인도 직접 만들었습니다. 화면 없이 API와 테스트만 있습니다.",
+      "features": [
+        "로그인: 15분짜리 액세스 토큰과, 갱신할 때마다 바뀌는 리프레시 토큰",
+        "권한: 가격과 품절은 사장님만 변경, 주문 처리는 직원도 가능",
+        "주문: 같은 주문이 동시에 와도 한 건만 저장, 금액은 DB 가격으로 계산",
+        "Swagger 문서와 요청 제한"
+      ],
+      "evidenceNote": "AI 코딩 도구(Claude Code)와 함께 만들었고 커밋에 공동 작성 표기가 남아 있습니다. 완성한 뒤 Gemini에게 코드 리뷰를 맡겼습니다.",
+      "contributions": [
+        {
+          "title": "표시를 빠뜨려도 열리지 않는 API",
+          "detail": "로그인 확인을 모든 API에 걸고, 손님이 쓰는 API에만 공개 표시를 붙였습니다. 새 API에 표시를 빠뜨리면 열리는 대신 막힙니다. 직원의 매장은 주소가 아니라 토큰에서 읽어, 다른 매장 주문을 볼 수 없습니다.",
+          "url": "https://github.com/Pinut1/tableorder-nest/commit/dc7f3378f1ff9f2758ec1328ec03c5bd0f47ae7e"
+        },
+        {
+          "title": "이미 쓴 토큰이 다시 오면 세션 끊기",
+          "detail": "리프레시 토큰은 갱신할 때마다 새것으로 바꾸고 DB에는 해시만 둡니다. 이미 쓴 토큰이 다시 오면 누가 훔쳤을 수 있으니 그 세션을 끊습니다.",
+          "url": "https://github.com/Pinut1/tableorder-nest/commit/dc7f3378f1ff9f2758ec1328ec03c5bd0f47ae7e"
+        },
+        {
+          "title": "접수된 주문에 품절이라고 답하던 문제",
+          "detail": "같은 주문 두 개가 동시에 오고, 하나가 저장된 직후 메뉴가 품절되면 나머지 하나는 품절 응답을 받았습니다. Gemini 리뷰에서 나온 이 상황을 테스트로 재현하고, 실패로 답하기 전에 저장된 주문이 있는지 한 번 더 확인하게 고쳤습니다.",
+          "url": "https://github.com/Pinut1/tableorder-nest/commit/8ed1bdd1194358a21b543cff2f59fa7e69148ce3"
+        }
+      ],
+      "media": [],
+      "group": "web"
+    },
+    {
       "id": "tableorder-dotnet",
       "title": "TableOrder .NET",
       "subtitle": "C# 주문 API",
@@ -1045,6 +1100,12 @@ window.portfolio = {
   ],
   "timeline": [
     [
+      "2026.12.28",
+      "NestJS API",
+      "주문 API를 NestJS로 다시 만들고 로그인과 권한을 JWT로 직접 구현",
+      "https://github.com/Pinut1/tableorder-nest/commit/dc7f3378f1ff9f2758ec1328ec03c5bd0f47ae7e"
+    ],
+    [
       "2026.12.27",
       "홈페이지",
       "식당 홈페이지와 사장님 관리 화면 첫 배포. 테이블오더와 메뉴 데이터 공유",
@@ -1245,7 +1306,7 @@ window.portfolio = {
     ],
     [
       "확인할 때",
-      "고칠 때마다 자동 테스트를 돌립니다. 테이블오더는 테스트 108개와 실제 DB 점검 43개, .NET 주문 API는 테스트 57개입니다. 코드를 쓰지 않은 다른 AI에게도 검토를 맡기고, 지적이 맞는지 코드에서 확인한 뒤 고칩니다."
+      "고칠 때마다 자동 테스트를 돌립니다. 테이블오더는 테스트 108개와 실제 DB 점검 43개, .NET 주문 API는 테스트 57개, NestJS 주문 API는 31개입니다. 코드를 쓰지 않은 다른 AI에게도 검토를 맡기고, 지적이 맞는지 코드에서 확인한 뒤 고칩니다."
     ],
     [
       "찾아 고친 것",
@@ -1276,7 +1337,7 @@ window.portfolio = {
       "pdf": "./assets/portfolio-web.pdf",
       "headline": "화면부터 서버와 DB까지 직접 만들어 배포하는 김영욱입니다.",
       "intro": [
-        "식당에서 일하며 주문이 꼬이는 불편을 겪었습니다. 그 불편을 줄여 보려고 QR 테이블오더와 식당 홈페이지를 만들었습니다. 화면은 Next.js와 Flutter로, 서버는 Node.js와 PostgreSQL로 만들었고, 주문 API는 C#으로도 다시 만들어 봤습니다.",
+        "식당에서 일하며 주문이 꼬이는 불편을 겪었습니다. 그 불편을 줄여 보려고 QR 테이블오더와 식당 홈페이지를 만들었습니다. 화면은 Next.js와 Flutter로, 서버는 Node.js와 PostgreSQL로 만들었고, 주문 API는 C#과 NestJS로도 다시 만들어 봤습니다.",
         "코드는 AI 코딩 도구와 함께 씁니다. 저는 무엇을 만들지 정하고, 직접 돌려 보면서 맞는지 확인해 갑니다. 한 문제에 빠지면 밥도 거르는 편입니다."
       ],
       "featured": {
@@ -1306,7 +1367,7 @@ window.portfolio = {
         ],
         [
           "확인할 때",
-          "고칠 때마다 자동 테스트를 돌립니다. 테이블오더는 테스트 108개와 실제 DB 점검 43개, .NET 주문 API는 테스트 57개입니다. 코드를 쓰지 않은 다른 AI에게도 검토를 맡기고, 지적이 맞는지 코드에서 확인한 뒤 고칩니다."
+          "고칠 때마다 자동 테스트를 돌립니다. 테이블오더는 테스트 108개와 실제 DB 점검 43개, .NET 주문 API는 테스트 57개, NestJS 주문 API는 31개입니다. 코드를 쓰지 않은 다른 AI에게도 검토를 맡기고, 지적이 맞는지 코드에서 확인한 뒤 고칩니다."
         ],
         [
           "찾아 고친 것",
@@ -1314,6 +1375,7 @@ window.portfolio = {
         ]
       ],
       "logs": [
+        "NestJS API",
         "홈페이지",
         ".NET API",
         "테이블오더",
