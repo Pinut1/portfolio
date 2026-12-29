@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>포케체스 플레이 | 김영욱</title>
+  <meta name="description" content="6인 팀이 Unity로 만든 협동 오토배틀러 포케체스를 브라우저에서 바로 플레이합니다.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#151715;--panel:#1e211e;--text:#efeee7;--muted:#969d91;--line:#353a33;--accent:#c5f277}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1312px;margin:auto;padding:18px 16px;border-bottom:1px solid var(--line)}
+    header a{color:var(--text);text-decoration:none;font-size:13px}
+    header a:hover{color:var(--accent)}
+    main{max-width:1312px;margin:auto;padding:20px 16px 48px}
+    h1{font-size:22px;margin:0 0 4px;letter-spacing:-.03em}
+    .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+    .stage{position:relative;width:100%;aspect-ratio:16/9;background:#050605;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+    canvas{display:block;width:100%;height:100%}
+    .loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:13px;color:var(--muted)}
+    .bar{width:min(360px,70%);height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+    .bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+    .tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 24px;flex-wrap:wrap}
+    .tools p{margin:0;color:var(--muted);font-size:12px}
+    button{background:none;border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:4px;font-size:12px;cursor:pointer}
+    button:hover{border-color:var(--accent);color:var(--accent)}
+    h2{font-size:15px;margin:0 0 10px}
+    dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0;font-size:13px}
+    dt{color:var(--accent);font-family:Consolas,monospace}
+    dd{margin:0;color:var(--muted)}
+    .note{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.8}
+    .mobile{display:none;padding:14px;border:1px solid var(--line);border-radius:4px;font-size:13px;color:var(--muted);margin-bottom:14px}
+    @media (pointer:coarse){.mobile{display:block}}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+    .keys{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px}
+    .keys h2{margin-bottom:12px}
+    .keys h3{font-size:12px;color:var(--muted);font-weight:600;margin:16px 0 8px;letter-spacing:.02em}
+    .keys h3:first-of-type{margin-top:0}
+    .keys dl{grid-template-columns:max-content 1fr;gap:7px 14px;font-size:12.5px}
+    .keys dt{font-family:inherit;font-weight:600}
+    .keys .flow{margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+    @media (min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 290px}.keys{position:sticky;top:16px}}
+  </style>
+</head>
+<body>
+  <header><a href="../../index.html">← 김영욱 포트폴리오</a><a href="../../projects/pokechess.html">프로젝트 설명 · 코드 ↗</a></header>
+  <main>
+    <h1>포케체스</h1>
+    <p class="sub">6인 팀이 Unity로 만든 협동 오토배틀러 · WebGL 빌드 (v0.15.2 + 웹용 수정, 2026-12-29)</p>
+    <p class="mobile">키보드와 마우스로 하는 PC 게임이라 휴대폰에서는 조작할 수 없습니다. PC의 Chrome이나 Edge에서 열어 주세요.</p>
+    <div class="layout">
+      <div>
+      <div class="stage">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+        <div class="loading" id="loading"><span id="loading-text">게임 데이터를 내려받는 중… 0%</span><div class="bar"><span id="loading-bar"></span></div><span>처음 한 번 약 79MB를 받습니다. 다음부터는 브라우저에 저장된 데이터를 씁니다.</span></div>
+      </div>
+      <div class="tools"><p>화면을 한 번 클릭하면 키보드 입력이 게임으로 들어갑니다.</p><button id="fullscreen" type="button">전체 화면</button></div>
+      </div>
+      <aside class="keys" aria-label="조작법">
+        <h2>시작하기</h2>
+        <ol class="flow">
+          <li>타이틀 화면을 클릭</li>
+          <li><strong>혼자 하기</strong>를 누르면 바로 시작</li>
+          <li>둘이 할 때는 아이디를 적고 [접속] → 한 명이 방을 만들고 다른 한 명이 들어오기</li>
+        </ol>
+        <h3>조작법</h3>
+        <dl>
+          <dt>상점 카드 클릭</dt><dd>유닛 사기</dd>
+          <dt>유닛 끌기</dt><dd>벤치에서 보드로 배치</dd>
+          <dt>상점에 끌어 놓기</dt><dd>유닛 팔기</dd>
+          <dt>유닛 오른쪽 클릭</dt><dd>능력치 보기</dd>
+          <dt>D / F</dt><dd>상점 새로고침 / 경험치 사기</dd>
+        </dl>
+        <h3>진행</h3>
+        <ol class="flow">
+          <li>유닛을 사서 보드에 배치. F로 경험치를 사서 레벨을 올리면 더 많이 놓을 수 있음 (한 마리로는 첫 판부터 질 수 있음)</li>
+          <li>[전투시작!]을 누르면 전투는 자동으로 진행</li>
+          <li>라운드를 이겨 가며 덱과 증강 완성</li>
+        </ol>
+      </aside>
+    </div>
+    <p class="note">6명(아트 2 · 기획 2 · 프로그래밍 2)이 함께 만든 팬 프로젝트입니다. 저는 코어, Photon 네트워크, 자동 전투, 보드를 맡았습니다. 포켓몬의 권리는 Nintendo · Creatures · GAME FREAK에 있고 이 게임은 공식 제품이 아닙니다. 원래는 둘이 하는 게임이고, 혼자 하기는 웹에서 바로 해 볼 수 있도록 개발용 1인 모드를 연 것입니다.</p>
+  </main>
+  <script src="https://kimyoungwook-pokechess.vercel.app/Build/WebGL.loader.js"></script>
+  <script>
+    var files = 'https://kimyoungwook-pokechess.vercel.app/Build/'; // 용량이 커서 게임 파일만 다른 곳에 둔다
+    var canvas = document.querySelector('#unity-canvas');
+    canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    var bar = document.querySelector('#loading-bar');
+    var text = document.querySelector('#loading-text');
+    createUnityInstance(canvas, {
+      dataUrl: files + 'WebGL.data.unityweb',
+      frameworkUrl: files + 'WebGL.framework.js.unityweb',
+      codeUrl: files + 'WebGL.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: 'Team Poopket',
+      productName: 'POKECHESS',
+      productVersion: '0.15.2',
+      onQuit: function () { location.reload(); } // [게임 종료]를 누르면 타이틀부터 다시
+    }, function (progress) {
+      bar.style.width = Math.round(progress * 100) + '%';
+      text.textContent = '게임 데이터를 내려받는 중… ' + Math.round(progress * 100) + '%';
+    }).then(function (instance) {
+      document.querySelector('#loading').remove();
+      document.querySelector('#fullscreen').onclick = function () { instance.SetFullscreen(1); };
+    }).catch(function (message) {
+      text.textContent = '게임을 불러오지 못했습니다: ' + message;
+    });
+  </script>
+</body>
+</html>

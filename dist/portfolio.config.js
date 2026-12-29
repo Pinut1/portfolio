@@ -411,7 +411,8 @@ window.portfolio = {
         "라운드 상태 전환과 이벤트 기반 게임 진행",
         "유닛 배치·자동 전투·시너지와 증강 시스템",
         "네트워크 연결 복구를 고려한 라운드 결과 처리",
-        "Android(IL2CPP·ARM64) 빌드 — 실기기 터치 조작과 PC와의 2인 접속 확인"
+        "Android(IL2CPP·ARM64) 빌드 — 실기기 터치 조작과 PC와의 2인 접속 확인",
+        "WebGL 빌드 — 설치 없이 브라우저에서 혼자 또는 둘이 플레이"
       ],
       "url": "https://github.com/Pinut1/PokeChess",
       "roleSummary": "코어 · Photon 네트워크 · 자동 전투 · 보드 시스템",
@@ -490,7 +491,8 @@ window.portfolio = {
           "caption": "같은 테스트 실행에서 전투가 끝난 직후에 뜬 증강 선택 화면입니다."
         }
       ],
-      "platform": "PC · Android",
+      "platform": "PC · Android · Web",
+      "playUrl": "./play/pokechess/",
       "collaboration": "팀 프로젝트 · 6명 (아트 2 · 기획 2 · 프로그래밍 2)",
       "evidenceNote": "담당 분야는 팀의 역할 분담 문서, 작업 내용은 공개 커밋이 근거입니다. 코드는 AI 코딩 도구와 함께 작성했고, 커밋에 Claude 공동 작성 표기가 남아 있습니다.",
       "summary": "6인 팀이 만든 2인 협동 오토배틀러입니다. 저는 코어, Photon 네트워크, 자동 전투, 보드를 맡았습니다.",
